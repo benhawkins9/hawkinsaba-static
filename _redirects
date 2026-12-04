@@ -1,0 +1,4 @@
+# Netlify / Cloudflare Pages redirects (update if also redirecting hawkinsabatherapy.com)
+https://www.hawkinsaba.com/*  https://hawkinsaba.com/:splat  301!
+https://hawkinsabatherapy.com/*  https://hawkinsaba.com/:splat  301!
+https://www.hawkinsabatherapy.com/*  https://hawkinsaba.com/:splat  301!
