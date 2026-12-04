@@ -21,7 +21,6 @@
   --ivory-deep: #efebe1;
   --white: #fffdf8;
   --rainwater: #4d7180;
-  --rain-ink: #3f6373;
   --blue: #193746;
   --blue-dark: #112b3a;
   --ink: #263c45;
@@ -143,7 +142,6 @@ strong { font-weight: 600; }
   border-bottom: 1px solid var(--line);
 }
 .hero-grid { display: grid; gap: 1.5rem; }
-.hero-location { margin-bottom: 0.45rem; color: var(--rain-ink); font-size: 0.9375rem; font-weight: 600; }
 .hero h1 {
   margin-bottom: 0.65rem;
   font-size: clamp(2rem, 4.2vw, 3rem);
