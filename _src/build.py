@@ -22,7 +22,7 @@ from urllib.parse import urlencode
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
-ASSET_VER = "20261204j"  # bump after editing assets/styles.css or assets/site.js
+ASSET_VER = "20261204k"  # bump after editing assets/styles.css or assets/site.js
 BRAND_VER = "20261204c"  # bump after updating the logo, icons or share image
 
 # ---- Public brand and practice base -----------------------------------------
@@ -404,7 +404,9 @@ def home():
 def family_aba():
     body = page_head(e(ABA_SERVICE)) + f"""
 <div class="page-body">
-  <div class="wrap">
+  <div class="wrap service-layout">
+    {service_contact()}
+    <div class="service-main">
     <section class="block" id="individual-aba" aria-labelledby="individual-title">
       <h2 id="individual-title">Individual ABA Therapy</h2>
       <p>Jessie assesses each child’s strengths and looks at what happens before and after behaviors that get in the way of learning or daily life. She sets measurable goals with the family and uses session data to adjust the treatment plan.</p>
@@ -423,7 +425,7 @@ def family_aba():
       <p>Jessie confirms the <a href="/#therapy-visits">location</a> and arrival instructions when you schedule. At the first visit, she meets you and your child, asks about your priorities, and discusses next steps.</p>
       <p><a href="/#insurance">See fees and insurance</a></p>
     </section>
-    {service_contact()}
+    </div>
   </div>
 </div>"""
     return write_page(
@@ -435,7 +437,9 @@ def family_aba():
 def professional():
     body = page_head("School Behavior Support &amp; Youth Justice") + f"""
 <div class="page-body">
-  <div class="wrap">
+  <div class="wrap service-layout">
+    {service_contact()}
+    <div class="service-main">
     <section class="block" aria-labelledby="school-title">
       <h2 id="school-title">{e(SCHOOL_SERVICE)}</h2>
       <p>Jessie consults with special education staff and school teams on behavior that interferes with learning. She helps staff identify when difficulties occur, plan classroom supports, and use those strategies consistently. On-site consultation is available by arrangement.</p>
@@ -444,7 +448,7 @@ def professional():
       <h2 id="youth-title">{e(YOUTH_SERVICE)}</h2>
       <p>Jessie welcomes inquiries from juvenile justice and youth programs interested in developing a partnership to support young people during daily routines and transitions.</p>
     </section>
-    {service_contact()}
+    </div>
   </div>
 </div>"""
     return write_page(
@@ -459,7 +463,9 @@ def supervision():
         extra=f"\n    <p>{ext(SUPERVISIONSPOT, 'Inquire through SupervisionSpot')}</p>",
     ) + f"""
 <div class="page-body">
-  <div class="wrap">
+  <div class="wrap service-layout">
+    {service_contact()}
+    <div class="service-main">
     <section class="block" aria-labelledby="trainees-title">
       <h2 id="trainees-title">For BCBA trainees</h2>
       <p>When asking about supervision, include your program, fieldwork setting, and planned start date.</p>
@@ -469,7 +475,7 @@ def supervision():
       <h2 id="universities-title">For colleges and universities</h2>
       <p>Program directors and practicum coordinators can ask about supervision for a BCBA trainee cohort. Share the expected cohort size and start date.</p>
     </section>
-    {service_contact()}
+    </div>
   </div>
 </div>"""
     return write_page(
@@ -488,7 +494,7 @@ def page_head(title, lede="", extra=""):
 
 
 def service_contact():
-    return f"""<section class="block" id="service-contact" aria-labelledby="service-contact-title">
+    return f"""<aside class="service-aside" id="service-contact" aria-labelledby="service-contact-title">
       <h2 id="service-contact-title">Contact Jessie</h2>
       <form class="contact-form" method="dialog" data-text-contact="{SMS}" aria-describedby="contact-form-note" hidden>
         <p>Enter your details to prepare a text you can review and send.</p>
@@ -503,7 +509,7 @@ def service_contact():
         <label class="contact-draft" hidden>Message to copy <textarea readonly rows="4"></textarea></label>
       </form>
       <p class="fine"><a href="{SMS}">{TEXT_JESSIE}</a></p>
-    </section>"""
+    </aside>"""
 
 
 def client_forms():

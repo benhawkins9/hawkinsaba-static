@@ -231,6 +231,28 @@ strong { font-weight: 600; }
 .contact-form .contact-draft[hidden] { display: none; }
 @media (min-width: 540px) { .contact-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
+/* Service pages: contact form sits beside the content so it shows above the fold. */
+.page-body .wrap.service-layout > * { max-width: none; }
+.service-main { max-width: 44rem; }
+.service-aside {
+  margin-bottom: 2.25rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--white);
+}
+.service-aside h2 { margin-bottom: 0.85rem; font-size: clamp(1.375rem, 2.6vw, 1.625rem); }
+.service-aside > :last-child { margin-bottom: 0; }
+@media (min-width: 960px) {
+  .service-layout {
+    display: grid; grid-template-columns: minmax(0, 44rem) minmax(17rem, 22rem);
+    justify-content: space-between; align-items: start; column-gap: 3rem;
+  }
+  .service-main { grid-column: 1; grid-row: 1; }
+  .service-aside {
+    grid-column: 2; grid-row: 1; margin-bottom: 0;
+    position: sticky; top: calc(var(--header-h) + 1rem);
+  }
+  .service-aside .contact-fields { grid-template-columns: 1fr; }
+}
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ivory-deep); font-size: 0.9375rem; }
 .footer-inner {
