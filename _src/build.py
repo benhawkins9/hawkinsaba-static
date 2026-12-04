@@ -30,6 +30,11 @@ CREDS = "M.Ed., BCBA, LBA"
 JESSIE = "Jessie Pinkerton Hawkins"
 PORTRAIT = "jessie-hawkins-rainwater.webp"
 PRIVATE_PAY_FEE = 125
+PRIVATE_PAY_OPTIONS = (
+    ("individual-aba", "Individual ABA therapy", "45 minutes of ABA", PRIVATE_PAY_FEE),
+    ("aba-and-caregiver-training", "ABA therapy plus caregiver training",
+     "45 minutes of ABA and 15 minutes of caregiver training", 150),
+)
 PRIVATE_PAY_TERMS = (
     ("24 hours or more", "Text Jessie at least 24 hours before your visit to cancel or reschedule. You can apply your payment to a new visit or receive a full refund."),
     ("Late cancellations and missed visits", "A $50 fee applies if you cancel with less than 24 hours’ notice or miss the visit. Jessie refunds the rest of any prepayment. Text Jessie if illness or an emergency comes up."),
@@ -61,8 +66,7 @@ VENMO_URL = "https://venmo.com/u/hawkinsbehavioralservices"
 # ---- Items still being finalized (Jessie's notes, section 10) ---------------
 # Nothing shows for these until they are filled in, so the site never links to
 # an unfinished document or a payment page that doesn't exist.
-PAYMENT_URL = None       # the provider's hosted payment page
-PAYMENT_PROVIDER = None  # e.g. "Square"; named under the button
+CARD_PAYMENT_URLS = {}   # Map a PRIVATE_PAY_OPTIONS identifier to its verified hosted checkout URL.
 SECURE_SUBMIT = None     # one sentence on how to submit completed paperwork securely
 NPP_URL = None           # Notice of Privacy Practices PDF, once final
 FORMS = [
@@ -324,11 +328,16 @@ def write_page(slug, title, desc, body, current=None, index=True):
 
 
 # ---- Reusable content blocks ---------------------------------------------------
-def private_pay_rate():
-    return f"""<div class="private-rate">
-  <span>Individual private-pay ABA session</span>
-  <strong>${PRIVATE_PAY_FEE}</strong>
-</div>"""
+def private_pay_rates():
+    entries = []
+    for key, label, duration, price in PRIVATE_PAY_OPTIONS:
+        checkout = CARD_PAYMENT_URLS.get(key)
+        button = ""
+        if checkout:
+            button = (f' <a href="{e(checkout)}" target="_blank" rel="noopener noreferrer">'
+                      f'Pay ${price} by card<span class="sr-only"> for {e(label)} (opens in a new tab)</span></a>')
+        entries.append(f"<li><strong>{e(label)} · ${price}</strong><br>{e(duration)}{button}</li>")
+    return '<ul class="plain-list">' + "\n".join(entries) + '</ul>'
 
 
 GFE_SUMMARY = """<p class="fine"><strong>Good Faith Estimate:</strong> clients who are uninsured or not using insurance have the right to receive a Good Faith Estimate of expected charges. <a href="/client-rights#good-faith-estimate">Read the notice</a></p>"""
@@ -578,21 +587,17 @@ def payments():
     payment_link = f"""
     <p><a class="btn" href="{VENMO_URL}" target="_blank" rel="noopener noreferrer">Pay with Venmo<span class="sr-only"> (opens in a new tab)</span></a></p>
     <p class="fine">In Venmo, enter the amount Jessie confirmed and set the payment to Private. Use your invoice number or “Payment” in the note. Save medical and insurance details for secure intake.</p>"""
-    if PAYMENT_URL:
-        who = f"{e(PAYMENT_PROVIDER)}’s" if PAYMENT_PROVIDER else "the payment provider’s"
-        pay = f"""
-    <p><a class="btn" href="{e(PAYMENT_URL)}" target="_blank" rel="noopener noreferrer">Pay by Card<span class="sr-only"> (opens in a new tab)</span></a></p>
-    <p class="fine">Card payments are completed on {who} secure page.</p>{payment_link}"""
-    else:
-        pay = payment_link + f'\n    <p><a href="{SMS}">Text Jessie with payment questions</a></p>'
+    pay = payment_link + f'\n    <p><a href="{SMS}">Text Jessie with payment questions</a></p>'
+    if CARD_PAYMENT_URLS:
+        pay += '\n    <p><a href="#fees">See card checkout options</a></p>'
     body = page_head(
         "Payments",
         lede, '\n    <p><a href="#payment-terms">Review cancellation and refund terms</a></p>' + pay) + f"""
 <div class="page-body">
   <div class="wrap">
-  <section class="block" aria-labelledby="fees-title">
+  <section class="block" id="fees" aria-labelledby="fees-title">
     <h2 id="fees-title">Session Fees</h2>
-{private_pay_rate()}
+{private_pay_rates()}
 {GFE_SUMMARY}
   </section>
   <section class="block" id="payment-terms" aria-labelledby="payment-terms-title">
@@ -619,7 +624,7 @@ def privacy():
     <p>The Notice of Privacy Practices describes how client health information may be used and disclosed, and how to get access to it.</p>
     <p><a href="{e(NPP_URL)}">Notice of Privacy Practices (PDF)</a></p>
   </section>"""
-    others = "Venmo, the card payment provider, and credential registries" if PAYMENT_URL else "Venmo and credential registries"
+    others = "Venmo, the card payment provider, and credential registries" if CARD_PAYMENT_URLS else "Venmo and credential registries"
     body = page_head(
         "Privacy Notices",
         "How this website handles information, and how to share information with the "
