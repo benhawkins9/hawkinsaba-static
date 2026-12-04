@@ -24,7 +24,8 @@ and arrival instructions when a family schedules.
 - `python3 _src/make_images.py` refreshes `images/og-share.jpg` and the Apple touch icon.
   The header and share image use the Primary logo from the brand package. The favicon and
   touch icon use the Square H. Update the SVGs and their matching PNGs in `_src/originals/`
-  before rebuilding if the brand files change.
+  before rebuilding if the brand files change. Bump `BRAND_VER` in build.py so returning
+  visitors get the updated images.
 - Fonts (Inter, plus Newsreader at optical size 36) are self-hosted in `assets/fonts/`.
   The site makes no third-party requests.
 
