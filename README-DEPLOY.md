@@ -1,4 +1,4 @@
-# Hawkins ABA Therapy, LLC — website (hawkinsaba.com)
+# Hawkins Behavioral Services — website (hawkinsaba.com)
 
 Plain static site, rebuilt 11/30/26 from Jessie's email "website notes for claude"
 (Gmail, 11/30/26 3:08 PM). On 12/1/26 Ben asked for a simpler homepage:
@@ -7,8 +7,8 @@ Plain static site, rebuilt 11/30/26 from Jessie's email "website notes for claud
 - One background colour, with no cards or boxes.
 - The footer no longer has a logo.
 
-The family preview uses Hawkins Behavioral Services. The homepage shows the visit address,
-appointment hours, private-pay rate and text number at the top. Services, Meet Jessie, Fees &
+The homepage shows the Nested Therapy appointment address and hours, the private-pay rate
+and the text number. The footer gives the service area and the existing legal attribution. Services, Meet Jessie, Fees &
 Insurance and Contact are in the main navigation. The footer links to Professional Inquiries.
 
 ## How to edit
