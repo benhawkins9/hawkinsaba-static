@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#FAF6F0"/>
-  <rect x="3" y="3" width="58" height="58" rx="8" fill="none" stroke="#557E91" stroke-width="3"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="bold" fill="#5A3143">H</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="8.9 7 160 160" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">Hawkins Behavioral Services</title>
+  <desc id="logo-description">A cream H with a rising crossbar on a navy square.</desc>
+  <g fill="#193746"><rect x="8.9" y="7" width="160" height="160" rx="0" /></g><g fill="#F7F4ED">
+    <path d="M66.380 94.825L76.572 90.457L88.845 86.990L100.562 82.345L111.379 79.155" fill="none" stroke="#F7F4ED" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="76.572" cy="90.457" r="4.5" />
+    <circle cx="88.845" cy="86.990" r="4.5" />
+    <circle cx="100.562" cy="82.345" r="4.5" />
+  </g>
+  <g fill="#F7F4ED">
+    <path transform="translate(30.464 134) scale(0.0693 -0.0693)" d="M528 252Q528 168 563 130Q598 92 723 92V0H51V92Q132 92 174.5 110Q217 128 229.5 161.5Q242 195 242 252V1104Q242 1161 230 1193.5Q218 1226 177 1245Q136 1264 51 1264V1356H723V1264Q599 1264 563.5 1227Q528 1190 528 1104Z M1634 0H967V92Q1049 92 1091 110Q1133 128 1145 162Q1157 196 1157 252V1104Q1157 1161 1146 1193.5Q1135 1226 1094 1245Q1053 1264 967 1264V1356H1634V1264Q1549 1264 1508 1245Q1467 1226 1455.5 1193.5Q1444 1161 1444 1104V252Q1444 197 1454.5 164.5Q1465 132 1507 112Q1549 92 1634 92Z" />
+    </g>
+  </svg>

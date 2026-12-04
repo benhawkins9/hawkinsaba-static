@@ -7,38 +7,35 @@ Plain static site, rebuilt 11/30/26 from Jessie's email "website notes for claud
 - One background colour, with no cards or boxes.
 - The footer no longer has a logo.
 
-The homepage sections are now: hero, Clinical Approach, About Jessie, Services, Fees &
-Insurance, Client Resources, Contact & Scheduling. The other pages are Client Forms,
-Payments, Privacy Notices, Client Rights & Notices, and a 404.
+The family preview uses Hawkins Behavioral Services. The homepage shows the visit address,
+appointment hours, private-pay rate and text number at the top. Services, Meet Jessie, Fees &
+Insurance and Contact are in the main navigation. The footer links to Professional Inquiries.
 
 ## How to edit
-- Page content lives in `_src/build.py`. Edit it, then run `py -I _src/build.py` from this
+- Page content lives in `_src/build.py`. Edit it, then run `python3 -I _src/build.py` from this
   folder. Don't hand-edit the generated `.html` files or `sitemap.xml`, because the next
   build overwrites them.
 - Keep the wording in the third person. Don't invent services, credentials, policies or
   insurance arrangements (Jessie's rules).
 - Styles are in `assets/styles.css` and the mobile-menu script is `assets/site.js`. After
   editing either one, bump `ASSET_VER` in build.py and rebuild.
-- `py -I _src/make_images.py` rebuilds the transparent logos (from `_src/originals/`) and
-  the share image `images/og-share.jpg`.
+- `python3 _src/make_images.py` refreshes `images/og-share.jpg` and the Apple touch icon.
+  The header and share image use the Primary logo from the brand package. The favicon and
+  touch icon use the Square H. Update the SVGs and their matching PNGs in `_src/originals/`
+  before rebuilding if the brand files change.
 - Fonts (Inter, plus Newsreader at optical size 36) are self-hosted in `assets/fonts/`.
   The site makes no third-party requests.
 
 ## Switches for items still being finalized (top of build.py)
 Nothing shows for these until they're set, so the site never links to something
 unfinished.
-- `PAYMENT_URL` (and `PAYMENT_PROVIDER`) adds the Make a Payment button to /payments.
-  Until then the page says to contact Jessie to arrange payment.
+- `PAYMENT_URL` (and `PAYMENT_PROVIDER`) can add a payment link to /payments. Keep it
+  disabled for the appointment-specific flow. Jessie sends a secure link directly after scheduling.
 - `FORMS` lists the finalized documents on /client-forms. Put the PDFs in `/forms/`.
 - `SECURE_SUBMIT` is one sentence on how to submit completed paperwork securely.
 - `NPP_URL` adds the Notice of Privacy Practices to /privacy.
 - `EMAIL_LIVE` shows jessie@hawkinsaba.com in the contact section, footer and schema. It's
-  off because hawkinsaba.com was not registered on 11/30/26, so the address can't receive
-  mail yet.
-- `NESTED_PHOTOS` adds up to two photos of Nested Therapy to the Contact section. Put the
-  files in `images/` as `.webp`. Use only photos Jessie or Ben took, or that Nested says
-  the practice may use. Don't copy them from Google Maps or Nested's Google profile,
-  because those photos belong to whoever uploaded them.
+  off until the mailbox can receive and reply to a test message.
 
 ## Deployment (Vercel)
 - Project `hawkinsaba-static` (benhawkins9s-projects): https://hawkinsaba-static.vercel.app
@@ -71,7 +68,7 @@ the scripts that built it are in `..\archive\hawkinsaba-static-pass2-2026-11-30.
    Practices.
 5. Get a larger original of Jessie's photo. The current one is 459px, which is a little
    soft now that it is the large photo in the hero.
-6. Add photos of Nested (`NESTED_PHOTOS`), either phone photos or ones Nested approves.
+6. Confirm the entrance and waiting instructions at Nested Therapy.
 7. Test the text links on an iPhone and an Android phone.
 8. Have Jessie read the Client Rights & Notices page. Its Good Faith Estimate section is a
    third-person version of the CMS sample notice (revised 8/2023). The page also points to
