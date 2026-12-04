@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
 ASSET_VER = "20261204f"  # bump after editing assets/styles.css or assets/site.js
+BRAND_VER = "20261204"  # bump after updating the logo, icons or share image
 
 # ---- Public brand, legal name and practice base -----------------------------
 NAME = "Hawkins Behavioral Services"
@@ -102,7 +103,7 @@ def header(current):
     return f"""<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/"><img src="/images/hawkins-wordmark.svg" width="637" height="226" alt="{e(NAME)} home"></a>
+    <a class="brand" href="/"><img src="/images/hawkins-wordmark.svg?v={BRAND_VER}" width="637" height="226" alt="{e(NAME)} home"></a>
     <nav class="nav" aria-label="Main">
         {links}
     </nav>
@@ -234,7 +235,7 @@ def write_page(slug, title, desc, body, current=None, index=True):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/images/og-share.jpg">
+<meta property="og:image" content="{SITE}/images/og-share.jpg?v={BRAND_VER}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(NAME)}: ABA therapy, behavior consultation, and BCBA fieldwork supervision with {e(JESSIE)}">
@@ -253,8 +254,8 @@ def write_page(slug, title, desc, body, current=None, index=True):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#f7f4ed">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg?v={BRAND_VER}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v={BRAND_VER}">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-36-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v={ASSET_VER}">
