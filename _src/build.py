@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Hawkins ABA Therapy website (plain static HTML).
+"""Build the Hawkins Behavioral Services website (plain static HTML).
 
 This file holds the page content. Edit it, then run from the site folder:
 
@@ -20,9 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
-ASSET_VER = "20261204b"  # bump after editing assets/styles.css or assets/site.js
+ASSET_VER = "20261204c"  # bump after editing assets/styles.css or assets/site.js
 
-# ---- Practice facts. Name, address and phone must match everywhere. --------
+# ---- Public brand, legal name and appointment location ----------------------
 NAME = "Hawkins Behavioral Services"
 LEGAL_NAME = "Hawkins ABA Therapy, LLC"
 CREDS = "M.Ed., BCBA, LBA"
@@ -32,6 +32,7 @@ TEXT_JESSIE = "Text Jessie at (228) 218-2629"
 LOCATED_AT = "Nested Therapy"
 STREET = "1508 Government Street"
 CITY, REGION, ZIP = "Ocean Springs", "MS", "39564"
+SERVICE_AREA = "Ocean Springs and the Mississippi Gulf Coast"
 PHONE = "228-218-2629"
 SMS = "sms:+12282182629"
 EMAIL = "jessie@hawkinsaba.com"
@@ -121,12 +122,11 @@ def footer():
     email = f'<br>\n      <a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL_LIVE else ""
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
-    <address class="footer-nap">
-      <strong>{e(LEGAL_NAME)}</strong><br>
-      {e(STREET)}<br>
-      {e(CITY)}, {REGION} {ZIP}<br>
+    <div class="footer-contact">
+      <strong>{e(NAME)}</strong><br>
+      Serving {e(SERVICE_AREA)}<br>
       <a href="{SMS}" aria-label="Text {PHONE}">{PHONE}</a>{email}
-    </address>
+    </div>
     <nav class="footer-links" aria-label="Notices">
       <a id="professional" href="/professional">Professional inquiries</a>
       <a href="/privacy">Privacy notices</a>
@@ -137,7 +137,6 @@ def footer():
   </div>
   <div class="wrap footer-base">
     <p>&copy; 2026 {e(LEGAL_NAME)}</p>
-    <p>Individualized ABA therapy and caregiver training in Ocean Springs, on the Mississippi Gulf Coast.</p>
   </div>
 </footer>"""
 
@@ -145,10 +144,9 @@ def footer():
 # ---- Structured data -----------------------------------------------------------
 def organization():
     org = {
-        "@type": "MedicalBusiness",
+        "@type": "Organization",
         "@id": f"{SITE}/#organization",
         "name": NAME,
-        "legalName": LEGAL_NAME,
         "url": f"{SITE}/",
         "logo": {"@type": "ImageObject", "url": f"{SITE}/images/hawkins-wordmark.svg",
                  "width": 637, "height": 226},
@@ -157,14 +155,6 @@ def organization():
                         "adolescents in Ocean Springs, Mississippi, provided directly by "
                         "Jessie Hawkins, BCBA, LBA."),
         "telephone": "+1-228-218-2629",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": STREET,
-            "addressLocality": CITY,
-            "addressRegion": REGION,
-            "postalCode": ZIP,
-            "addressCountry": "US",
-        },
         "areaServed": [
             {"@type": "City", "name": "Ocean Springs",
              "containedInPlace": {"@type": "State", "name": "Mississippi"}},
@@ -175,8 +165,6 @@ def organization():
         "knowsAbout": ["Applied behavior analysis", "ABA therapy", "Behavioral intervention",
                        "Caregiver training", "Social-emotional development",
                        "Emotional regulation", "Social skills"],
-        "priceRange": f"${PRIVATE_PAY_FEE}",
-        "currenciesAccepted": "USD",
         "makesOffer": {"@type": "Offer", "price": PRIVATE_PAY_FEE, "priceCurrency": "USD",
                        "itemOffered": {"@type": "Service", "name": "Individual private-pay ABA session"}},
     }
@@ -327,8 +315,8 @@ def home():
       {texting}
     </div>
     <dl class="hero-facts">
-      <div><dt>Where</dt><dd>{LOCATED_AT}<br>{STREET}<br>{CITY}, {REGION} {ZIP}</dd></div>
-      <div><dt>Hours</dt><dd>Mon, Tue &amp; Fri afternoons<br>By appointment</dd></div>
+      <div><dt>Therapy visits</dt><dd>{LOCATED_AT}<br>{STREET}<br>{CITY}, {REGION} {ZIP}</dd></div>
+      <div><dt>At Nested</dt><dd>Mon, Tue &amp; Fri afternoons<br>By appointment</dd></div>
       <div><dt>Private pay</dt><dd>${PRIVATE_PAY_FEE} per individual ABA session</dd></div>
     </dl>
     <figure class="hero-photo">
@@ -348,7 +336,7 @@ def home():
       <p><strong>${PRIVATE_PAY_FEE} per individual ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
       <p>Jessie is setting up insurance billing for ABA with an autism diagnosis. Text your plan name so she can check coverage and authorization before scheduling.</p>
 """) + split("contact", "Contact", f"""
-      <p>Text to book a visit or ask where to enter and wait. Save medical and insurance details for secure intake.</p>
+      <p>Text to book a visit or ask about visit locations. Save medical and insurance details for secure intake.</p>
       <p>{texting}</p>{email}
 """)
     return write_page(
@@ -361,7 +349,7 @@ def home():
 def professional():
     body = page_head(
         "Professional inquiries",
-        "Jessie Pinkerton Hawkins, M.Ed., BCBA, LBA, in Ocean Springs, Mississippi.",
+        f"{JESSIE}, {CREDS}. On-site consultation by arrangement.",
     ) + f"""
 <div class="page-body">
   <div class="wrap">
@@ -403,7 +391,7 @@ def client_forms():
     else:
         docs = f"<p>To request client paperwork, contact Jessie {contact_ways()}.</p>"
     secure = f"\n    <p>{SECURE_SUBMIT}</p>" if SECURE_SUBMIT else ""
-    body = page_head("Client Forms", "Paperwork needed to begin services with Hawkins ABA Therapy.") + f"""
+    body = page_head("Client Forms", f"Paperwork needed to begin services with {e(NAME)}.") + f"""
 <div class="page-body">
   <div class="wrap">
   <section class="block" aria-labelledby="paperwork-title">
@@ -418,8 +406,8 @@ def client_forms():
   </div>
 </div>"""
     return write_page(
-        "client-forms", "Client Forms | Hawkins ABA Therapy",
-        ("Client paperwork for Hawkins ABA Therapy in Ocean Springs, Mississippi, and how to "
+        "client-forms", f"Client Forms | {NAME}",
+        (f"Client paperwork for {NAME} in Ocean Springs, Mississippi, and how to "
          "submit completed forms securely."),
         body, current="Client Forms")
 
@@ -446,8 +434,8 @@ def payments():
   </div>
 </div>"""
     return write_page(
-        "payments", "Payments | Hawkins ABA Therapy",
-        ("Session fees and payment information for Hawkins ABA Therapy in Ocean Springs, "
+        "payments", f"Payments | {NAME}",
+        (f"Session fees and payment information for {NAME} in Ocean Springs, "
          "Mississippi. Advance payment is required to secure private-pay appointments."),
         body, current="Payments")
 
@@ -489,8 +477,8 @@ def privacy():
   </div>
 </div>"""
     return write_page(
-        "privacy", "Privacy Notices | Hawkins ABA Therapy",
-        ("How the Hawkins ABA Therapy website handles information, and how to share "
+        "privacy", f"Privacy Notices | {NAME}",
+        (f"How the {NAME} website handles information, and how to share "
          "confidential information with the practice safely."),
         body)
 
@@ -533,9 +521,9 @@ def client_rights():
   </div>
 </div>"""
     return write_page(
-        "client-rights", "Client Rights & Notices | Hawkins ABA Therapy",
+        "client-rights", f"Client Rights & Notices | {NAME}",
         ("Good Faith Estimate rights, credential verification and other notices for clients "
-         "of Hawkins ABA Therapy in Ocean Springs, Mississippi."),
+         f"of {NAME} in Ocean Springs, Mississippi."),
         body)
 
 
@@ -544,7 +532,7 @@ def not_found():
         "Page not found",
         "This page may have moved. Services, fees and contact details are on the homepage.",
         '\n    <p><a class="btn" href="/">Go to the homepage</a></p>')
-    write_page("404", "Page not found | Hawkins ABA Therapy",
+    write_page("404", f"Page not found | {NAME}",
                "This page could not be found.", body, index=False)
 
 

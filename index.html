@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-36-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=20261204b">
-<script src="/assets/site.js?v=20261204b" defer></script>
+<link rel="stylesheet" href="/assets/styles.css?v=20261204c">
+<script src="/assets/site.js?v=20261204c" defer></script>
 <link rel="canonical" href="https://hawkinsaba.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hawkins Behavioral Services">
@@ -29,10 +29,9 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MedicalBusiness",
+      "@type": "Organization",
       "@id": "https://hawkinsaba.com/#organization",
       "name": "Hawkins Behavioral Services",
-      "legalName": "Hawkins ABA Therapy, LLC",
       "url": "https://hawkinsaba.com/",
       "logo": {
         "@type": "ImageObject",
@@ -46,14 +45,6 @@
       ],
       "description": "Individualized ABA therapy and caregiver training for children and adolescents in Ocean Springs, Mississippi, provided directly by Jessie Hawkins, BCBA, LBA.",
       "telephone": "+1-228-218-2629",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "1508 Government Street",
-        "addressLocality": "Ocean Springs",
-        "addressRegion": "MS",
-        "postalCode": "39564",
-        "addressCountry": "US"
-      },
       "areaServed": [
         {
           "@type": "City",
@@ -83,8 +74,6 @@
         "Emotional regulation",
         "Social skills"
       ],
-      "priceRange": "$125",
-      "currenciesAccepted": "USD",
       "makesOffer": {
         "@type": "Offer",
         "price": 125,
@@ -212,8 +201,8 @@
       <a class="btn" href="sms:+12282182629">Text Jessie at (228) 218-2629</a>
     </div>
     <dl class="hero-facts">
-      <div><dt>Where</dt><dd>Nested Therapy<br>1508 Government Street<br>Ocean Springs, MS 39564</dd></div>
-      <div><dt>Hours</dt><dd>Mon, Tue &amp; Fri afternoons<br>By appointment</dd></div>
+      <div><dt>Therapy visits</dt><dd>Nested Therapy<br>1508 Government Street<br>Ocean Springs, MS 39564</dd></div>
+      <div><dt>At Nested</dt><dd>Mon, Tue &amp; Fri afternoons<br>By appointment</dd></div>
       <div><dt>Private pay</dt><dd>$125 per individual ABA session</dd></div>
     </dl>
     <figure class="hero-photo">
@@ -251,7 +240,7 @@
   <div class="wrap split">
     <div class="split-head"><h2 id="contact-title">Contact</h2></div>
     <div class="split-body">
-<p>Text to book a visit or ask where to enter and wait. Save medical and insurance details for secure intake.</p>
+<p>Text to book a visit or ask about visit locations. Save medical and insurance details for secure intake.</p>
       <p><a class="btn" href="sms:+12282182629">Text Jessie at (228) 218-2629</a></p>
     </div>
   </div>
@@ -259,12 +248,11 @@
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <address class="footer-nap">
-      <strong>Hawkins ABA Therapy, LLC</strong><br>
-      1508 Government Street<br>
-      Ocean Springs, MS 39564<br>
+    <div class="footer-contact">
+      <strong>Hawkins Behavioral Services</strong><br>
+      Serving Ocean Springs and the Mississippi Gulf Coast<br>
       <a href="sms:+12282182629" aria-label="Text 228-218-2629">228-218-2629</a>
-    </address>
+    </div>
     <nav class="footer-links" aria-label="Notices">
       <a id="professional" href="/professional">Professional inquiries</a>
       <a href="/privacy">Privacy notices</a>
@@ -275,7 +263,6 @@
   </div>
   <div class="wrap footer-base">
     <p>&copy; 2026 Hawkins ABA Therapy, LLC</p>
-    <p>Individualized ABA therapy and caregiver training in Ocean Springs, on the Mississippi Gulf Coast.</p>
   </div>
 </footer>
 </body>
