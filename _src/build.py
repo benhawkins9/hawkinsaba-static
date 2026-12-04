@@ -33,6 +33,10 @@ PORTRAIT = "jessie-hawkins-rainwater.webp"
 PRIVATE_PAY_FEE = 125
 TEXT_JESSIE = "Text Jessie at (228) 218-2629"
 CITY, REGION = "Ocean Springs", "MS"
+APPOINTMENT_LOCATIONS = (
+    f"Sessions may be held at Nested Therapy in {CITY} or on campus with school approval. "
+    "Jessie will confirm the location and arrival instructions when you schedule."
+)
 PHONE = "228-218-2629"
 SMS = "sms:+12282182629"
 EMAIL = "jessie@hawkinsaba.com"
@@ -318,7 +322,7 @@ def home():
       </div>
       <section class="visit-details" id="therapy-visits" aria-labelledby="therapy-visits-title">
         <h2 id="therapy-visits-title">Appointment Locations</h2>
-        <p>In-person appointments are available in {CITY}. School-based sessions may also be arranged with the school’s approval. Jessie will confirm your location and arrival instructions when you schedule.</p>
+        <p>{APPOINTMENT_LOCATIONS}</p>
         <p><strong>${PRIVATE_PAY_FEE}</strong> per individual private-pay ABA session.</p>
       </section>
     </div>
@@ -349,7 +353,7 @@ def home():
       </div>
 """) + split("about", "Meet Jessie", f"""
       <p class="creds">{JESSIE}, {CREDS}</p>
-      <p>Jessie is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst. Her background as a special education teacher informs her work with families and school teams. She also welcomes <a href="/supervision">BCBA fieldwork supervision inquiries</a> through SupervisionSpot.</p>
+      <p>Jessie is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst. She previously worked as a special education teacher and a behavior specialist. She also welcomes BCBA fieldwork supervision inquiries through {ext(SUPERVISIONSPOT, "SupervisionSpot")}.</p>
       <p>She earned a B.B.A. from the University of Houston, an M.Ed. in Curriculum and Instruction with an emphasis in special education from the University of Mississippi (Ole Miss), and a graduate certificate in applied behavior analysis from Mississippi State University.</p>
 """) + split("insurance", "Fees &amp; Insurance", f"""
       <p><strong>${PRIVATE_PAY_FEE} per individual private-pay ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
@@ -378,7 +382,7 @@ def family_aba():
       <h2 id="individual-title">Individual ABA Therapy</h2>
       <p>Jessie provides one-on-one applied behavior analysis (ABA) for children and teens. She assesses each child’s strengths and support needs. When behavior gets in the way of learning or participation, she looks at what happens before and after it to understand what may be contributing.</p>
       <p>Jessie uses what she learns and the family’s priorities to develop an individualized treatment plan. Goals are measurable and may focus on communication, social skills, emotional regulation, or independence in daily routines. She tracks progress during sessions and uses the data to adjust the plan.</p>
-      <p>Jessie will confirm your appointment location and arrival instructions when you schedule.</p>
+      <p>{APPOINTMENT_LOCATIONS}</p>
     </section>
     <section class="block" id="caregiver-training" aria-labelledby="caregiver-title">
       <h2 id="caregiver-title">Caregiver Training</h2>
