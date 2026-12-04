@@ -6,7 +6,7 @@ This file holds the page content. Edit it, then run from the site folder:
     python3 -I _src/build.py
 
 It rewrites index.html, client-forms.html, payments.html, privacy.html,
-client-rights.html, professional.html, 404.html and sitemap.xml. Edit assets/styles.css,
+client-rights.html, professional.html, supervision.html, 404.html and sitemap.xml. Edit assets/styles.css,
 assets/site.js, images and vercel.json directly. The wording follows
 Jessie's revision notes ("website notes for claude", 11/30/26). On 12/1/26 Ben
 asked for a simpler homepage with Jessie's photo in the hero. Keep it in the
@@ -32,7 +32,6 @@ TEXT_JESSIE = "Text Jessie at (228) 218-2629"
 LOCATED_AT = "Nested Therapy"
 STREET = "1508 Government Street"
 CITY, REGION, ZIP = "Ocean Springs", "MS", "39564"
-SERVICE_AREA = "Ocean Springs and the Mississippi Gulf Coast"
 PHONE = "228-218-2629"
 SMS = "sms:+12282182629"
 EMAIL = "jessie@hawkinsaba.com"
@@ -124,11 +123,11 @@ def footer():
   <div class="wrap footer-inner">
     <div class="footer-contact">
       <strong>{e(NAME)}</strong><br>
-      Serving {e(SERVICE_AREA)}<br>
       <a href="{SMS}" aria-label="Text {PHONE}">{PHONE}</a>{email}
     </div>
     <nav class="footer-links" aria-label="Notices">
       <a id="professional" href="/professional">Professional inquiries</a>
+      <a href="/supervision">BCBA Fieldwork Supervision</a>
       <a href="/privacy">Privacy notices</a>
       <a href="/client-rights">Client rights</a>
       <a href="/client-rights#credentials">Credential verification</a>
@@ -153,13 +152,9 @@ def organization():
         "image": [f"{SITE}/images/og-share.jpg", f"{SITE}/images/jessie-hawkins.webp"],
         "description": ("Individualized ABA therapy and caregiver training for children and "
                         "adolescents in Ocean Springs, Mississippi, provided directly by "
-                        "Jessie Hawkins, BCBA, LBA."),
+                        "Jessie Hawkins, BCBA, LBA. Professional inquiries include school-based "
+                        "consultation and BCBA fieldwork supervision through SupervisionSpot."),
         "telephone": "+1-228-218-2629",
-        "areaServed": [
-            {"@type": "City", "name": "Ocean Springs",
-             "containedInPlace": {"@type": "State", "name": "Mississippi"}},
-            {"@type": "Place", "name": "Mississippi Gulf Coast"},
-        ],
         "founder": {"@id": f"{SITE}/#jessie"},
         "employee": {"@id": f"{SITE}/#jessie"},
         "knowsAbout": ["Applied behavior analysis", "ABA therapy", "Behavioral intervention",
@@ -330,12 +325,13 @@ def home():
       <p><strong>Caregiver training.</strong> Jessie coaches caregivers on strategies they can use at home to support treatment goals and help their child use new skills in everyday routines.</p>
       <p><strong>School-based ABA.</strong> With school approval, sessions may be available during the school day or aftercare. <a href="{SMS}">Text Jessie to ask about your school.</a></p>
       <p><strong>First visit.</strong> Jessie meets with you and your child to learn about your priorities and discuss next steps.</p>
+      <p>For trainees and university programs, see <a href="/supervision">BCBA Fieldwork Supervision</a>.</p>
 """) + split("about", "Meet Jessie", f"""
       <p class="creds">{JESSIE}, {CREDS}</p>
       <p>Jessie is a Board Certified Behavior Analyst, Mississippi Licensed Behavior Analyst, and behavior specialist.</p>
 """) + split("insurance", "Fees &amp; Insurance", f"""
       <p><strong>${PRIVATE_PAY_FEE} per individual ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
-      <p>Jessie is setting up insurance billing for ABA with an autism diagnosis. Text your plan name so she can check coverage and authorization before scheduling.</p>
+      <p>For insurance questions about ABA related to an autism diagnosis, text Jessie with your plan name. She can review coverage and any prior authorization requirements.</p>
 """) + split("contact", "Contact", f"""
       <p>Text to book a visit or ask about visit locations. Save medical and insurance details for secure intake.</p>
       <p>{texting}</p>{email}
@@ -358,6 +354,10 @@ def professional():
       <h2 id="school-title">School-Based Behavior Consultation</h2>
       <p>Schools can contact Jessie about behavior consultation and support for their teams.</p>
     </section>
+    <section class="block" aria-labelledby="fieldwork-title">
+      <h2 id="fieldwork-title">BCBA Fieldwork Supervision</h2>
+      <p>Trainees and university programs can inquire about supervision through SupervisionSpot. <a href="/supervision">See supervision and cohort inquiries.</a></p>
+    </section>
     <section class="block" aria-labelledby="youth-title">
       <h2 id="youth-title">Juvenile justice and youth programs</h2>
       <p>Jessie is developing work in this area and welcomes partnership inquiries.</p>
@@ -367,7 +367,35 @@ def professional():
 </div>"""
     return write_page(
         "professional", f"Professional Inquiries | {NAME}",
-        "School-based behavior consultation and youth-program partnership inquiries in Ocean Springs, MS.",
+        "School-based behavior consultation, BCBA fieldwork supervision and youth-program partnership inquiries.",
+        body)
+
+
+def supervision():
+    body = page_head(
+        "BCBA Fieldwork Supervision",
+        f"{JESSIE}, {CREDS}, welcomes supervision inquiries through SupervisionSpot, "
+        "a platform she’s developing for trainees and fieldwork supervisors.",
+    ) + f"""
+<div class="page-body">
+  <div class="wrap">
+    <section class="block" aria-labelledby="trainees-title">
+      <h2 id="trainees-title">For BCBA trainees</h2>
+      <p>Ask about availability, remote supervision, and whether your fieldwork setting is a fit. Include your program and when you hope to start.</p>
+    </section>
+    <section class="block" aria-labelledby="universities-title">
+      <h2 id="universities-title">For colleges and universities</h2>
+      <p>Program directors and practicum coordinators can contact Jessie about supervision for an upcoming BCBA trainee cohort. Include the expected cohort size and start date.</p>
+    </section>
+    <section class="block" aria-labelledby="supervision-contact-title">
+      <h2 id="supervision-contact-title">Supervision inquiries</h2>
+      <p><a class="btn" href="{SMS}">Text Jessie about supervision</a></p>
+    </section>
+  </div>
+</div>"""
+    return write_page(
+        "supervision", f"BCBA Fieldwork Supervision | {NAME}",
+        "Ask Jessie Pinkerton Hawkins about BCBA fieldwork supervision through SupervisionSpot for individual trainees and university cohorts.",
         body)
 
 
@@ -547,7 +575,7 @@ def sitemap(urls):
 
 
 if __name__ == "__main__":
-    urls = [home(), client_forms(), payments(), privacy(), client_rights(), professional()]
+    urls = [home(), client_forms(), payments(), privacy(), client_rights(), professional(), supervision()]
     not_found()
     sitemap(urls)
     print("built", len(urls) + 1, "pages:", ", ".join(urls))
