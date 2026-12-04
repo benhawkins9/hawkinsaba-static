@@ -32,8 +32,9 @@ and arrival instructions when a family schedules.
 ## Switches for items still being finalized (top of build.py)
 Nothing shows for these until they're set, so the site never links to something
 unfinished.
-- `PAYMENT_URL` (and `PAYMENT_PROVIDER`) can add a payment link to /payments. Keep it
-  disabled for the appointment-specific flow. Jessie sends a secure link directly after scheduling.
+- `VENMO_URL` points to the business profile shown on /payments. Jessie confirms the
+  appointment and amount before payment. `PAYMENT_URL` and `PAYMENT_PROVIDER` can add
+  a separate hosted card checkout when available.
 - `FORMS` lists the finalized documents on /client-forms. Put the PDFs in `/forms/`.
 - `SECURE_SUBMIT` is one sentence on how to submit completed paperwork securely.
 - `NPP_URL` adds the Notice of Privacy Practices to /privacy.
@@ -66,7 +67,7 @@ the scripts that built it are in `..\archive\hawkinsaba-static-pass2-2026-11-30.
    hawkinsabatherapy.com. Set up the jessie@ mailbox, then set `EMAIL_LIVE = True`.
 2. Attach the domain in Vercel, plus a www redirect. Then submit the sitemap in Search
    Console, then set up the Google Business Profile.
-3. Choose the payment provider and set `PAYMENT_URL`.
+3. Set `PAYMENT_URL` when the hosted card checkout is ready.
 4. Add the finalized forms, the secure submission method and the Notice of Privacy
    Practices.
 5. Get a larger original of Jessie's photo. The current one is 459px, which is a little

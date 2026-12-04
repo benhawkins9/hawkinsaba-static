@@ -30,6 +30,11 @@ CREDS = "M.Ed., BCBA, LBA"
 JESSIE = "Jessie Pinkerton Hawkins"
 PORTRAIT = "jessie-hawkins-rainwater.webp"
 PRIVATE_PAY_FEE = 125
+PRIVATE_PAY_TERMS = (
+    ("24 hours or more", "Text Jessie at least 24 hours before your visit to cancel or reschedule. You can apply your payment to a new visit or receive a full refund."),
+    ("Late cancellations and missed visits", "A $50 fee applies if you cancel with less than 24 hours’ notice or miss the visit. Jessie refunds the rest of any prepayment. Text Jessie if illness or an emergency comes up."),
+    ("If Jessie cancels", "You can apply your payment to a new visit or receive a full refund."),
+)
 TEXT_JESSIE = "Text Jessie at (228) 218-2629"
 CITY, REGION = "Ocean Springs", "MS"
 APPOINTMENT_LOCATIONS = (
@@ -51,6 +56,7 @@ LICENSE_NO = "261047"
 LICENSE_VERIFY = "https://www.msautismboard.ms.gov/secure/licenseverificationdetails.asp?ID=531"
 MSAB = "https://www.msautismboard.ms.gov/"
 CMS_GFE = "https://www.cms.gov/nosurprises/consumers"
+VENMO_URL = "https://venmo.com/u/hawkinsbehavioralservices"
 
 # ---- Items still being finalized (Jessie's notes, section 10) ---------------
 # Nothing shows for these until they are filled in, so the site never links to
@@ -393,7 +399,7 @@ def home():
 """) + split("insurance", "Fees &amp; Insurance", f"""
       <p><strong>${PRIVATE_PAY_FEE} per individual private-pay ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
       <p>For insurance questions about ABA related to an autism diagnosis, text Jessie with your plan name. Jessie checks coverage and any prior authorization requirements before scheduling an insurance-funded visit.</p>
-      <p><a href="/payments">Payment instructions</a> · <a href="/client-rights#good-faith-estimate">Good Faith Estimates</a></p>
+      <p><a href="/payments">Pay for a visit</a> · <a href="/client-rights#good-faith-estimate">Good Faith Estimates</a></p>
 """) + split("contact", "Contact", f"""
       <p>Text Jessie to ask about appointments, school services, or supervision. Save medical information and insurance documents for secure intake.</p>
       <p>{texting}</p>{email}
@@ -566,18 +572,22 @@ def client_forms():
 
 
 def payments():
+    lede = "Confirm your appointment and amount with Jessie before paying. Advance payment reserves your private-pay visit."
+    terms = "\n      ".join(f"<li><strong>{e(label)}.</strong> {e(detail)}</li>"
+                            for label, detail in PRIVATE_PAY_TERMS)
+    payment_link = f"""
+    <p><a class="btn" href="{VENMO_URL}" target="_blank" rel="noopener noreferrer">Pay with Venmo<span class="sr-only"> (opens in a new tab)</span></a></p>
+    <p class="fine">In Venmo, enter the amount Jessie confirmed and set the payment to Private. Use your invoice number or “Payment” in the note. Save medical and insurance details for secure intake.</p>"""
     if PAYMENT_URL:
-        lede = "Once you agree on an appointment, follow Jessie’s secure payment instructions to reserve your private-pay visit."
         who = f"{e(PAYMENT_PROVIDER)}’s" if PAYMENT_PROVIDER else "the payment provider’s"
         pay = f"""
-    <p><a class="btn" href="{e(PAYMENT_URL)}" target="_blank" rel="noopener">Make a Payment<span class="sr-only"> (opens the payment page in a new tab)</span></a></p>
-    <p class="muted">Payments are completed on {who} secure page. Card details are never entered on this website.</p>"""
+    <p><a class="btn" href="{e(PAYMENT_URL)}" target="_blank" rel="noopener noreferrer">Pay by Card<span class="sr-only"> (opens in a new tab)</span></a></p>
+    <p class="fine">Card payments are completed on {who} secure page.</p>{payment_link}"""
     else:
-        lede = "Text Jessie to confirm your appointment and get instructions for reserving your private-pay visit."
-        pay = f'\n    <p><a class="btn" href="{SMS}">{TEXT_JESSIE}</a></p>'
+        pay = payment_link + f'\n    <p><a href="{SMS}">Text Jessie with payment questions</a></p>'
     body = page_head(
         "Payments",
-        lede, pay) + f"""
+        lede, '\n    <p><a href="#payment-terms">Review cancellation and refund terms</a></p>' + pay) + f"""
 <div class="page-body">
   <div class="wrap">
   <section class="block" aria-labelledby="fees-title">
@@ -585,12 +595,18 @@ def payments():
 {private_pay_rate()}
 {GFE_SUMMARY}
   </section>
+  <section class="block" id="payment-terms" aria-labelledby="payment-terms-title">
+    <h2 id="payment-terms-title">Private-pay cancellation and refund terms</h2>
+    <ul class="plain-list">
+      {terms}
+    </ul>
+  </section>
   </div>
 </div>"""
     return write_page(
         "payments", f"Payments | {NAME}",
         (f"Session fees and payment information for {NAME} in Ocean Springs, "
-         "Mississippi. Advance payment is required to secure private-pay appointments."),
+         "Mississippi. Confirm your appointment and amount with Jessie before paying."),
         body, current="Payments")
 
 
@@ -603,7 +619,7 @@ def privacy():
     <p>The Notice of Privacy Practices describes how client health information may be used and disclosed, and how to get access to it.</p>
     <p><a href="{e(NPP_URL)}">Notice of Privacy Practices (PDF)</a></p>
   </section>"""
-    others = "the payment provider and credential registries" if PAYMENT_URL else "credential registries"
+    others = "Venmo, the card payment provider, and credential registries" if PAYMENT_URL else "Venmo and credential registries"
     body = page_head(
         "Privacy Notices",
         "How this website handles information, and how to share information with the "
