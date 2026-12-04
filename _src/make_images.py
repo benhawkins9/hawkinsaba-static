@@ -42,15 +42,15 @@ def share_image():
     top = 86
     img.paste(logo, (M, top), logo)
 
-    serif = ImageFont.truetype(str(FONTS / "newsreader-36-400.ttf"), 61)
+    serif = ImageFont.truetype(str(FONTS / "newsreader-36-400.ttf"), 48)
     semi = ImageFont.truetype(str(FONTS / "inter-600.ttf"), 27)
     reg = ImageFont.truetype(str(FONTS / "inter-500.ttf"), 25)
     y = top + lh + 31
-    title_lines = ("ABA Therapy", "Behavior Consultation", "BCBA Supervision")
+    title_lines = ("ABA Therapy", "School Behavior Support", "Youth Justice", "BCBA Fieldwork Supervision")
     assert max(draw.textlength(line, font=serif) for line in title_lines) < photo_x - M - 24
     for line in title_lines:
         draw.text((M - 3, y), line, font=serif, fill=blue)
-        y += 61
+        y += 52
     y += 22
     draw.rectangle([M, y, M + 2, y + 66], fill=rainwater)
     who = "Jessie Pinkerton Hawkins"

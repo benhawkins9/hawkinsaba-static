@@ -22,8 +22,8 @@ from urllib.parse import urlencode
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
-ASSET_VER = "20261204i"  # bump after editing assets/styles.css or assets/site.js
-BRAND_VER = "20261204b"  # bump after updating the logo, icons or share image
+ASSET_VER = "20261204j"  # bump after editing assets/styles.css or assets/site.js
+BRAND_VER = "20261204c"  # bump after updating the logo, icons or share image
 
 # ---- Public brand and practice base -----------------------------------------
 NAME = "Hawkins Behavioral Services"
@@ -43,10 +43,6 @@ PRIVATE_PAY_TERMS = (
 )
 TEXT_JESSIE = "Text Jessie at (228) 218-2629"
 CITY, REGION = "Ocean Springs", "MS"
-APPOINTMENT_LOCATIONS = (
-    f"Sessions may be held at Nested Therapy in {CITY} or on campus with school approval. "
-    "Jessie will confirm the location and arrival instructions when you schedule."
-)
 PHONE = "228-218-2629"
 SMS = "sms:+12282182629"
 EMAIL = "jessie@hawkinsaba.com"
@@ -61,8 +57,12 @@ SUPERVISIONSPOT = "https://www.supervisionspot.com/"
 LICENSE_NO = "261047"
 LICENSE_VERIFY = "https://www.msautismboard.ms.gov/secure/licenseverificationdetails.asp?ID=531"
 MSAB = "https://www.msautismboard.ms.gov/"
-CMS_GFE = "https://www.cms.gov/nosurprises/consumers"
+CMS_GFE = "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/guides-resources/what-good-faith-estimate"
 VENMO_RECIPIENT = "hawkinsbehavioralservices"
+ABA_SERVICE = "ABA Therapy & Caregiver Training"
+SCHOOL_SERVICE = "Special Education & School Behavior Support"
+YOUTH_SERVICE = "Youth Justice Partnerships"
+SUPERVISION_SERVICE = "BCBA Fieldwork Supervision"
 
 # ---- Items still being finalized (Jessie's notes, section 10) ---------------
 # Nothing shows for these until they are filled in, so the site never links to
@@ -79,14 +79,11 @@ FORMS = [
 NAV = [
     ("Services", [
         ("All Services", "/#services"),
-        ("Individual ABA Therapy", "/aba-therapy"),
-        ("Caregiver Training", "/aba-therapy#caregiver-training"),
+        (ABA_SERVICE, "/aba-therapy"),
         ("School-Based ABA Therapy", "/aba-therapy#school-aba"),
-        ("Professional Inquiries", "/professional"),
-        ("School-Based Behavior Consultation", "/professional#school-title"),
-        ("Behavior Consultation for Organizations", "/professional#organizations-title"),
-        ("BCBA Fieldwork Supervision", "/supervision"),
-        ("Juvenile Justice & Youth Program Partnerships", "/professional#youth-title"),
+        (SCHOOL_SERVICE, "/professional"),
+        (YOUTH_SERVICE, "/professional#youth-title"),
+        (SUPERVISION_SERVICE, "/supervision"),
     ]),
     ("Meet Jessie", "/#about"),
     ("Fees & Insurance", [
@@ -97,8 +94,6 @@ NAV = [
     ("Contact", [
         ("Contact Details", "/#contact"),
         ("Client Forms", "/client-forms"),
-        ("Privacy Notices", "/privacy"),
-        ("Client Rights & Notices", "/client-rights"),
     ]),
 ]
 
@@ -171,9 +166,8 @@ def footer():
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-contact">
-      <strong>{e(NAME)}</strong><br>
-      Based in {CITY}, {REGION}<br>
-      <a href="{SMS}" aria-label="Text {PHONE}">{PHONE}</a>{email}
+      <a href="{SMS}">{TEXT_JESSIE}</a><br>
+      Based in {CITY}, {REGION}{email}
     </div>
     <nav class="footer-links" aria-label="Client notices">
       <a href="/privacy">Privacy Notices</a>
@@ -196,10 +190,9 @@ def organization():
         "logo": {"@type": "ImageObject", "url": f"{SITE}/images/hawkins-wordmark.svg",
                  "width": 637, "height": 226},
         "image": [f"{SITE}/images/og-share.jpg", f"{SITE}/images/{PORTRAIT}"],
-        "description": ("Individualized ABA therapy and caregiver training for children and "
-                        "adolescents in Ocean Springs, Mississippi, provided directly by "
-                        "Jessie Hawkins, BCBA, LBA. Professional inquiries include school-based "
-                        "consultation and BCBA fieldwork supervision through SupervisionSpot."),
+        "description": ("ABA therapy and caregiver training in Ocean Springs, Mississippi. "
+                        "Jessie Pinkerton Hawkins also offers school behavior consultation and "
+                        "BCBA fieldwork supervision, and welcomes youth justice partnership inquiries."),
         "telephone": "+1-228-218-2629",
         "founder": {"@id": f"{SITE}/#jessie"},
         "employee": {"@id": f"{SITE}/#jessie"},
@@ -284,7 +277,7 @@ def write_page(slug, title, desc, body, current=None, index=True):
 <meta property="og:image" content="{SITE}/images/og-share.jpg?v={BRAND_VER}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(NAME)}: ABA therapy, behavior consultation, and BCBA fieldwork supervision with {e(JESSIE)}">
+<meta property="og:image:alt" content="{e(NAME)} and {e(JESSIE)}. ABA therapy, school behavior support, youth justice, and BCBA fieldwork supervision.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -346,7 +339,7 @@ def private_pay_rates():
     return '<ul class="doc-list">' + "\n".join(entries) + '</ul>'
 
 
-GFE_SUMMARY = """<p class="fine"><strong>Good Faith Estimate:</strong> clients who are uninsured or not using insurance have the right to receive a Good Faith Estimate of expected charges. <a href="/client-rights#good-faith-estimate">Read the notice</a></p>"""
+GFE_SUMMARY = """<p class="fine">Paying without insurance? You can request a <a href="/client-rights#good-faith-estimate">Good Faith Estimate</a>.</p>"""
 
 
 def split(section_id, title, inner):
@@ -368,93 +361,67 @@ def home():
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <h1 id="hero-title">Behavioral Services &amp; Supervision</h1>
-      <p class="hero-lead">Jessie provides behavioral support and one-on-one applied behavior analysis (ABA) for children and teens from Pre&#8209;K through age 19. She also offers caregiver training and behavior consultation for schools and organizations.</p>
+      <h1 id="hero-title">Behavior Support &amp; ABA Therapy</h1>
+      <p class="hero-lead">Jessie provides one-on-one applied behavior analysis (ABA) for children and teens from Pre&#8209;K through age 19.</p>
       <div class="hero-actions">
         {texting}
         <a href="#services">See services</a>
       </div>
-      <section class="visit-details" id="therapy-visits" aria-labelledby="therapy-visits-title">
-        <h2 id="therapy-visits-title">Appointment Locations</h2>
-        <p>{APPOINTMENT_LOCATIONS}</p>
-        <p><strong>${PRIVATE_PAY_FEE}</strong> per individual private-pay ABA session.</p>
-      </section>
-      <p class="hero-professional">Connect with Jessie through SupervisionSpot for BCBA fieldwork supervision. She also welcomes partnership inquiries as she develops her work in juvenile justice and youth programs.</p>
+      <p class="visit-details" id="therapy-visits">ABA visits may take place at Nested Therapy in Ocean Springs, MS, or <a href="/aba-therapy#school-aba">at school</a>.</p>
     </div>
     <figure class="hero-photo">
       <img src="/images/{PORTRAIT}" width="459" height="459" alt="{JESSIE}, Board Certified Behavior Analyst" fetchpriority="high">
-      <figcaption><strong>{JESSIE}</strong><span>{CREDS}</span></figcaption>
+      <figcaption><a href="#about"><strong>{JESSIE}</strong></a><span>{CREDS}</span></figcaption>
     </figure>
   </div>
 </section>
-""" + split("services", "Services", """
-      <div class="service-groups">
-        <div>
-          <h3>For families</h3>
-          <ul class="service-links" role="list">
-            <li><a href="/aba-therapy#individual-aba">Individual ABA Therapy</a></li>
-            <li><a href="/aba-therapy#caregiver-training">Caregiver Training</a></li>
-            <li><a href="/aba-therapy#school-aba">School-Based ABA Therapy</a></li>
-          </ul>
-        </div>
-        <div id="professional">
-          <h3>For schools, organizations &amp; trainees</h3>
-          <ul class="service-links" role="list">
-            <li><a href="/professional#school-title">School-Based Behavior Consultation</a></li>
-            <li><a href="/professional#organizations-title">Behavior Consultation for Organizations</a></li>
-            <li><a href="/supervision">BCBA Fieldwork Supervision</a></li>
-            <li><a href="/professional#youth-title">Juvenile Justice &amp; Youth Program Partnerships</a></li>
-          </ul>
-          <p><a href="/professional">Professional inquiries</a></p>
-        </div>
-      </div>
+""" + split("services", "Services", f"""
+      <ul class="service-links" role="list">
+        <li><a href="/aba-therapy">{e(ABA_SERVICE)}</a></li>
+        <li id="professional"><a href="/professional">{e(SCHOOL_SERVICE)}</a></li>
+        <li><a href="/professional#youth-title">{e(YOUTH_SERVICE)}</a></li>
+        <li><a href="/supervision">{e(SUPERVISION_SERVICE)}</a></li>
+      </ul>
 """) + split("about", "Meet Jessie", f"""
-      <p class="creds">{JESSIE}, {CREDS}</p>
-      <p>Jessie is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst. She previously worked as a special education teacher and a behavior specialist. She also welcomes BCBA fieldwork supervision inquiries through {ext(SUPERVISIONSPOT, "SupervisionSpot")}.</p>
+      <p>Jessie is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst. Her background includes work as a special education teacher and behavior specialist.</p>
       <p>She earned a B.B.A. from the University of Houston, an M.Ed. in Curriculum and Instruction with an emphasis in special education from the University of Mississippi (Ole Miss), and a graduate certificate in applied behavior analysis from Mississippi State University.</p>
       <p><a href="/client-rights#credentials">Verify Jessie’s credentials</a></p>
 """) + split("insurance", "Fees &amp; Insurance", f"""
-      <p><strong>${PRIVATE_PAY_FEE} per individual private-pay ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
-      <p>For insurance questions about ABA related to an autism diagnosis, text Jessie with your plan name. Jessie checks coverage and any prior authorization requirements before scheduling an insurance-funded visit.</p>
-      <p><a href="/payments">Pay for a visit</a> · <a href="/client-rights#good-faith-estimate">Good Faith Estimates</a></p>
+      <p><strong>${PRIVATE_PAY_FEE} for a 45-minute private-pay ABA session.</strong> Families can ask about private pay with or without an autism diagnosis.</p>
+      <p>For ABA insurance coverage with an autism diagnosis, text Jessie your plan name. She checks benefits and authorization requirements before scheduling an insurance-funded visit.</p>
+      <p><a href="/payments">Session prices and payments</a> · <a href="/client-rights#good-faith-estimate">Good Faith Estimates</a></p>
 """) + split("contact", "Contact", f"""
-      <p>Text Jessie to ask about appointments, school services, or supervision. Save medical information and insurance documents for secure intake.</p>
       <p>{texting}</p>{email}
-      <p><a href="/client-forms">Client Forms and intake instructions</a></p>
+      <p>Use the <a href="/client-forms">client intake instructions</a> to share forms, medical information, and insurance documents securely.</p>
 """)
     return write_page(
         "index", f"ABA Therapy in Ocean Springs, MS | {NAME}",
-        ("ABA therapy and caregiver training in Ocean Springs, MS, plus school-based behavior "
-         "consultation and BCBA fieldwork supervision with Jessie Pinkerton Hawkins."),
+        ("ABA therapy in Ocean Springs, MS, special education and school behavior support, "
+         "youth justice partnerships, and BCBA fieldwork supervision with Jessie Pinkerton Hawkins."),
         body)
 
 
 def family_aba():
-    body = page_head(
-        "ABA Therapy &amp; Caregiver Training",
-        "Individualized support for children and teens from Pre-K through age 19 and the people who care for them.",
-    ) + f"""
+    body = page_head(e(ABA_SERVICE)) + f"""
 <div class="page-body">
   <div class="wrap">
     <section class="block" id="individual-aba" aria-labelledby="individual-title">
       <h2 id="individual-title">Individual ABA Therapy</h2>
-      <p>Jessie provides one-on-one applied behavior analysis (ABA) for children and teens. She assesses each child’s strengths and support needs. When behavior gets in the way of learning or participation, she looks at what happens before and after it to understand what may be contributing.</p>
-      <p>Jessie uses what she learns and the family’s priorities to develop an individualized treatment plan. Goals are measurable and may focus on communication, social skills, emotional regulation, or independence in daily routines. She tracks progress during sessions and uses the data to adjust the plan.</p>
-      <p>Depending on your child’s goals, sessions might include practicing how to ask for help or a break, adjust to a change in routine, or use a coping strategy when something feels overwhelming.</p>
-      <p>{APPOINTMENT_LOCATIONS}</p>
+      <p>Jessie assesses each child’s strengths and looks at what happens before and after behaviors that get in the way of learning or daily life. She sets measurable goals with the family and uses session data to adjust the treatment plan.</p>
+      <p>Sessions might focus on asking for help or a break, coping with a change in routine, or completing daily tasks more independently.</p>
     </section>
     <section class="block" id="caregiver-training" aria-labelledby="caregiver-title">
       <h2 id="caregiver-title">Caregiver Training</h2>
-      <p>Jessie coaches caregivers on strategies they can use at home to support treatment goals and help their child use new skills in everyday routines.</p>
+      <p>Jessie coaches caregivers on prompting and reinforcing new skills and responding to challenging behavior during routines such as getting ready for school or doing homework.</p>
     </section>
     <section class="block" id="school-aba" aria-labelledby="school-aba-title">
       <h2 id="school-aba-title">School-Based ABA Therapy</h2>
-      <p>With school approval, individual sessions may be available on campus during the school day or aftercare. <a href="{SMS}">Text Jessie to ask about your school</a>.</p>
+      <p>With school approval, campus sessions may take place during the school day or aftercare. <a href="{SMS}">Text Jessie to ask about a visit at your school</a>.</p>
     </section>
     <section class="block" aria-labelledby="first-visit-title">
       <h2 id="first-visit-title">Your First Visit</h2>
-      <p>Jessie meets with you and your child to learn what’s going well, hear your concerns, and get to know your child. You’ll discuss your priorities and what to expect if you decide to move forward.</p>
-      <p>Individual private-pay ABA sessions are ${PRIVATE_PAY_FEE}. See <a href="/#insurance">fees and insurance</a> or <a href="/#therapy-visits">appointment locations</a>.</p>
+      <p>Jessie confirms the <a href="/#therapy-visits">location</a> and arrival instructions when you schedule. At the first visit, she meets you and your child, asks about your priorities, and discusses next steps.</p>
+      <p><a href="/#insurance">See fees and insurance</a></p>
     </section>
     {service_contact()}
   </div>
@@ -462,72 +429,60 @@ def family_aba():
     return write_page(
         "aba-therapy", f"ABA Therapy & Caregiver Training in Ocean Springs, MS | {NAME}",
         "Learn about one-on-one ABA therapy, caregiver training and school-based ABA for children and teens with Jessie Pinkerton Hawkins.",
-        body, current="Individual ABA Therapy")
+        body, current=ABA_SERVICE)
 
 
 def professional():
-    body = page_head(
-        "Behavior Consultation &amp; Partnerships",
-        f"{JESSIE}, {CREDS}, is based in {CITY}, {REGION}, and provides on-site consultation by arrangement.",
-    ) + f"""
+    body = page_head("School Behavior Support &amp; Youth Justice") + f"""
 <div class="page-body">
   <div class="wrap">
     <section class="block" aria-labelledby="school-title">
-      <h2 id="school-title">School-Based Behavior Consultation</h2>
-      <p>Jessie consults with school teams about behavior support, classroom routines, and strategies staff can use consistently.</p>
-    </section>
-    <section class="block" aria-labelledby="organizations-title">
-      <h2 id="organizations-title">Behavior Consultation for Organizations</h2>
-      <p>Jessie works with organizations to identify behavior support needs and discuss strategies staff can use in their program routines.</p>
-    </section>
-    <section class="block" aria-labelledby="fieldwork-title">
-      <h2 id="fieldwork-title">BCBA Fieldwork Supervision</h2>
-      <p>Trainees and university programs can inquire about supervision through {ext(SUPERVISIONSPOT, "SupervisionSpot")}. <a href="/supervision">See supervision and cohort inquiries.</a></p>
+      <h2 id="school-title">{e(SCHOOL_SERVICE)}</h2>
+      <p>Jessie consults with special education staff and school teams on behavior that interferes with learning. She helps staff identify when difficulties occur, plan classroom supports, and use those strategies consistently. On-site consultation is available by arrangement.</p>
     </section>
     <section class="block" aria-labelledby="youth-title">
-      <h2 id="youth-title">Juvenile justice and youth programs</h2>
-      <p>Jessie is developing work in this area and welcomes partnership inquiries.</p>
+      <h2 id="youth-title">{e(YOUTH_SERVICE)}</h2>
+      <p>Jessie welcomes inquiries from juvenile justice and youth programs interested in developing a partnership to support young people during daily routines and transitions.</p>
     </section>
     {service_contact()}
   </div>
 </div>"""
     return write_page(
-        "professional", f"Behavior Consultation & Partnerships | {NAME}",
-        "Behavior consultation for schools and organizations, BCBA fieldwork supervision, and youth-program partnership inquiries.",
-        body, current="Professional Inquiries")
+        "professional", f"School Behavior Support & Youth Justice | {NAME}",
+        "School behavior consultation and special education support, plus partnership inquiries from juvenile justice and youth programs.",
+        body, current=SCHOOL_SERVICE)
 
 
 def supervision():
     body = page_head(
-        "BCBA Fieldwork Supervision",
-        f"{JESSIE}, {CREDS}, welcomes inquiries from individual trainees and university cohorts "
-        f"through {ext(SUPERVISIONSPOT, 'SupervisionSpot')}.",
+        e(SUPERVISION_SERVICE),
+        extra=f"\n    <p>{ext(SUPERVISIONSPOT, 'Inquire through SupervisionSpot')}</p>",
     ) + f"""
 <div class="page-body">
   <div class="wrap">
     <section class="block" aria-labelledby="trainees-title">
       <h2 id="trainees-title">For BCBA trainees</h2>
-      <p>Ask about availability, remote supervision, and whether your fieldwork setting is a fit. Include your program and when you hope to start.</p>
-      <p>{ext(f"{BACB}fieldwork/", "BACB monthly and final fieldwork forms")}</p>
+      <p>When asking about supervision, include your program, fieldwork setting, and planned start date.</p>
+      <p>{ext(f"{BACB}fieldwork/", "BACB monthly and final fieldwork verification forms")}</p>
     </section>
     <section class="block" aria-labelledby="universities-title">
       <h2 id="universities-title">For colleges and universities</h2>
-      <p>Program directors and practicum coordinators can contact Jessie about supervision for an upcoming BCBA trainee cohort. Include the expected cohort size and start date.</p>
+      <p>Program directors and practicum coordinators can ask about supervision for a BCBA trainee cohort. Share the expected cohort size and start date.</p>
     </section>
     {service_contact()}
   </div>
 </div>"""
     return write_page(
-        "supervision", f"BCBA Fieldwork Supervision | {NAME}",
+        "supervision", f"{SUPERVISION_SERVICE} | {NAME}",
         "Ask Jessie Pinkerton Hawkins about BCBA fieldwork supervision through SupervisionSpot for individual trainees and university cohorts.",
-        body, current="BCBA Fieldwork Supervision")
+        body, current=SUPERVISION_SERVICE)
 
 
-def page_head(title, lede, extra=""):
+def page_head(title, lede="", extra=""):
+    intro = f'\n    <p class="lede">{lede}</p>' if lede else ""
     return f"""<section class="page-head">
   <div class="wrap">
-    <h1>{title}</h1>
-    <p class="lede">{lede}</p>{extra}
+    <h1>{title}</h1>{intro}{extra}
   </div>
 </section>"""
 
@@ -536,7 +491,7 @@ def service_contact():
     return f"""<section class="block" id="service-contact" aria-labelledby="service-contact-title">
       <h2 id="service-contact-title">Contact Jessie</h2>
       <form class="contact-form" method="dialog" data-text-contact="{SMS}" aria-describedby="contact-form-note" hidden>
-        <p>Enter your contact details to open a text you can review and send to Jessie.</p>
+        <p>Enter your details to prepare a text you can review and send.</p>
         <div class="contact-fields">
           <label>Name <input name="name" type="text" autocomplete="name" maxlength="100" required></label>
           <label>Email <input name="email" type="email" autocomplete="email" maxlength="160" required></label>
@@ -564,20 +519,16 @@ def client_forms():
     else:
         docs = ""
     secure = f"\n    <p>{SECURE_SUBMIT}</p>" if SECURE_SUBMIT else ""
-    lede = "Text Jessie to get started and ask how to complete your intake paperwork securely."
-    if SECURE_SUBMIT:
-        lede = "Text Jessie to get started. After you talk, she’ll send instructions for completing your intake paperwork securely."
     body = page_head(
         "Client Forms",
-        lede,
+        "Text Jessie for instructions on completing and returning your intake paperwork securely.",
         f'\n    <p><a class="btn" href="{SMS}">{TEXT_JESSIE}</a></p>',
     ) + f"""
 <div class="page-body">
   <div class="wrap">
   <section class="block" aria-labelledby="paperwork-title">
-    <h2 id="paperwork-title">What you’ll complete</h2>
-    <p>Intake includes registration, emergency contacts, consent to services, and service and financial agreements. Jessie will send any insurance forms or information releases that apply to you.</p>
-    <p>Ask Jessie for secure instructions for sharing completed forms and medical or insurance details.</p>{secure}{docs}
+    <h2 id="paperwork-title">Intake paperwork</h2>
+    <p>Intake covers registration, emergency contact information, consent to services, and service and financial agreements. Jessie will send any insurance forms or releases you need.</p>{secure}{docs}
   </section>
   </div>
 </div>"""
@@ -589,7 +540,7 @@ def client_forms():
 
 
 def payments():
-    lede = "Confirm your appointment and amount with Jessie before paying. Advance payment reserves your private-pay visit."
+    lede = "Once Jessie confirms your private-pay appointment, pay to reserve your visit."
     terms = "\n      ".join(f"<li><strong>{e(label)}.</strong> {e(detail)}</li>"
                             for label, detail in PRIVATE_PAY_TERMS)
     body = page_head(
@@ -599,7 +550,7 @@ def payments():
   <section class="block" id="fees" aria-labelledby="fees-title">
     <h2 id="fees-title">Pay for your session</h2>
 {private_pay_rates()}
-    <p class="fine">In Venmo, check the amount and keep the payment Private. Use your invoice number or “Payment” in the note. Save medical and insurance details for secure intake.</p>
+    <p class="fine">Keep the payment private in Venmo. Use your invoice number or “Payment” as the note. Save medical and insurance details for secure intake.</p>
     <p><a href="{SMS}">Text Jessie with payment questions</a></p>
 {GFE_SUMMARY}
   </section>
@@ -613,8 +564,7 @@ def payments():
 </div>"""
     return write_page(
         "payments", f"Payments | {NAME}",
-        (f"Session fees and payment information for {NAME} in Ocean Springs, "
-         "Mississippi. Confirm your appointment and amount with Jessie before paying."),
+        "Private-pay rates, Venmo payments, and cancellation terms for ABA visits with Jessie Hawkins.",
         body, current="Payments")
 
 
@@ -627,30 +577,25 @@ def privacy():
     <p>The Notice of Privacy Practices describes how client health information may be used and disclosed, and how to get access to it.</p>
     <p><a href="{e(NPP_URL)}">Notice of Privacy Practices (PDF)</a></p>
   </section>"""
-    others = "Venmo, the card payment provider, and credential registries" if CARD_PAYMENT_URLS else "Venmo and credential registries"
-    body = page_head(
-        "Privacy Notices",
-        "How this website handles information, and how to share information with the "
-        "practice safely.") + f"""
+    body = page_head("Privacy Notices") + f"""
 <div class="page-body">
   <div class="wrap">
   <section class="block" aria-labelledby="website-title">
-    <h2 id="website-title">This website</h2>
+    <h2 id="website-title">Website and contact forms</h2>
     <ul class="plain-list">
       <li>This website does not use analytics, advertising pixels or tracking cookies.</li>
-      <li>The service-page contact form uses the details you enter to prepare a draft in your text app. The website does not store your entries.</li>
-      <li>The website host may process standard technical information, such as IP addresses, to deliver and protect the site.</li>
-      <li>Links to other websites, such as {others}, are covered by those websites’ own privacy policies.</li>
+      <li>Contact forms prepare a draft in your text app. The website does not store the details you enter.</li>
+      <li>The website host may process technical information such as IP addresses to deliver and protect the site.</li>
+      <li>External services, including Venmo and SupervisionSpot, have their own privacy policies.</li>
     </ul>
   </section>
   <section class="block" aria-labelledby="messages-title">
-    <h2 id="messages-title">Text messages and email</h2>
-    <p>Ordinary text messages and email are not secure. Please do not send confidential clinical information via ordinary text or email.</p>
-    <p>Ask Jessie for secure instructions for sharing completed forms and confidential information. See <a href="/client-forms">Client Forms</a>.</p>
+    <h2 id="messages-title">Sharing sensitive information</h2>
+    <p>Use text or email for general questions. Follow the <a href="/client-forms">intake instructions</a> for completed forms, health information, and insurance documents.</p>
   </section>{npp}
   <section class="block" aria-labelledby="privacy-questions-title">
-    <h2 id="privacy-questions-title">Questions</h2>
-    <p>Questions about privacy can be directed to Jessie Hawkins {contact_ways()}.</p>
+    <h2 id="privacy-questions-title">Privacy questions</h2>
+    <p>Contact Jessie Hawkins {contact_ways()}.</p>
   </section>
   </div>
 </div>"""
@@ -662,39 +607,31 @@ def privacy():
 
 
 def client_rights():
-    body = page_head(
-        "Client Rights &amp; Notices",
-        "Information for clients and caregivers about Good Faith Estimates, credentials, "
-        "privacy and concerns.") + f"""
+    body = page_head("Client Rights &amp; Notices") + f"""
 <div class="page-body">
   <div class="wrap">
   <section class="block" id="good-faith-estimate" aria-labelledby="gfe-title">
     <h2 id="gfe-title">Right to receive a Good Faith Estimate</h2>
-    <p>Under federal law, health care providers need to give patients who don’t have certain types of health care coverage, or who are not using it, an estimate of their bill for health care items and services before those items or services are provided.</p>
+    <p>If you’re uninsured or paying without insurance, you have the right to a written estimate of expected charges when you request one or schedule care at least three business days in advance.</p>
     <ul class="plain-list">
-      <li>Eligible uninsured or self-pay clients can receive a written estimate of expected charges on request or when scheduling at least 3 business days in advance.</li>
-      <li>When you schedule 3 to 9 business days in advance, you’ll receive a written estimate within 1 business day after scheduling. When you schedule at least 10 business days in advance, you’ll receive it within 3 business days after scheduling. If you request an estimate before scheduling, you’ll receive it within 3 business days of your request.</li>
-      <li>If a bill is at least $400 more than the Good Faith Estimate, the bill can be disputed.</li>
-      <li>Clients should keep a copy of the Good Faith Estimate to compare with any bills.</li>
+      <li>Schedule 3 to 9 business days ahead and you’ll receive the estimate within 1 business day of scheduling.</li>
+      <li>Schedule at least 10 business days ahead or request an estimate before scheduling and you’ll receive it within 3 business days.</li>
+      <li>Keep a copy of the estimate. If a provider bills at least $400 more than their estimate, you may be able to dispute the bill.</li>
     </ul>
-    <p>For questions or more information about the right to a Good Faith Estimate, visit {ext(CMS_GFE, "cms.gov/nosurprises/consumers")}, email <a href="mailto:FederalPPDRQuestions@cms.hhs.gov">FederalPPDRQuestions@cms.hhs.gov</a>, or call <a href="tel:+18009853059">1-800-985-3059</a>.</p>
+    <p><a href="{SMS}">Text Jessie to request an estimate</a>.</p>
+    <p>For help from CMS, {ext(CMS_GFE, "read the Good Faith Estimate guide")}, email <a href="mailto:FederalPPDRQuestions@cms.hhs.gov">FederalPPDRQuestions@cms.hhs.gov</a>, or call <a href="tel:+18009853059">1-800-985-3059</a>.</p>
   </section>
   <section class="block" id="credentials" aria-labelledby="credentials-title">
     <h2 id="credentials-title">Credential verification</h2>
-    <p>Jessie Hawkins’s credentials can be verified directly with the organizations that issue them.</p>
     <dl class="cred-list">
       <div><dt>Board Certified Behavior Analyst (BCBA)</dt><dd>Certification #{BCBA_NO}, issued by the Behavior Analyst Certification Board. {ext(BACB_VERIFY, "Search the BACB certificant registry")}</dd></div>
       <div><dt>Mississippi Licensed Behavior Analyst (LBA)</dt><dd>License #{LICENSE_NO}, issued by the Mississippi Autism Board and listed under Jessica Pinkerton Hawkins. {ext(LICENSE_VERIFY, "View the license record")}</dd></div>
     </dl>
   </section>
-  <section class="block" id="privacy-rights" aria-labelledby="privacy-rights-title">
-    <h2 id="privacy-rights-title">Privacy</h2>
-    <p>Information about privacy and safe communication is in the <a href="/privacy">Privacy Notices</a>.</p>
-  </section>
   <section class="block" id="concerns" aria-labelledby="concerns-title">
     <h2 id="concerns-title">Questions or concerns</h2>
-    <p>Questions or concerns about services can be directed to Jessie {contact_ways()}.</p>
-    <p>Behavior analysts in Mississippi are licensed by the {ext(MSAB, "Mississippi Autism Board")}. The BCBA credential is issued by the Behavior Analyst Certification Board, which accepts {ext(BACB_ETHICS, "reports about professional conduct")}.</p>
+    <p>Contact Jessie {contact_ways()} with questions about services.</p>
+    <p>Direct licensing concerns to the {ext(MSAB, "Mississippi Autism Board")} or learn how to {ext(BACB_ETHICS, "report a professional conduct concern to the BACB")}.</p>
   </section>
   </div>
 </div>"""
@@ -708,8 +645,7 @@ def client_rights():
 def not_found():
     body = page_head(
         "Page not found",
-        "This page may have moved. Services, fees and contact details are on the homepage.",
-        '\n    <p><a class="btn" href="/">Go to the homepage</a></p>')
+        extra='\n    <p><a class="btn" href="/">Go to the homepage</a></p>')
     write_page("404", f"Page not found | {NAME}",
                "This page could not be found.", body, index=False)
 
