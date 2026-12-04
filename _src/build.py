@@ -42,6 +42,7 @@ EMAIL_LIVE = False
 BACB = "https://www.bacb.com/"
 BACB_VERIFY = "https://www.bacb.com/verify-certification/"
 BACB_ETHICS = "https://www.bacb.com/ethics-information/reporting-to-ethics-department/"
+SUPERVISIONSPOT = "https://www.supervisionspot.com/"
 LICENSE_NO = "261047"
 LICENSE_VERIFY = "https://www.msautismboard.ms.gov/secure/licenseverificationdetails.asp?ID=531"
 MSAB = "https://www.msautismboard.ms.gov/"
@@ -413,7 +414,7 @@ def professional():
     </section>
     <section class="block" aria-labelledby="fieldwork-title">
       <h2 id="fieldwork-title">BCBA Fieldwork Supervision</h2>
-      <p>Trainees and university programs can inquire about supervision through SupervisionSpot. <a href="/supervision">See supervision and cohort inquiries.</a></p>
+      <p>Trainees and university programs can inquire about supervision through {ext(SUPERVISIONSPOT, "SupervisionSpot")}. <a href="/supervision">See supervision and cohort inquiries.</a></p>
     </section>
     <section class="block" aria-labelledby="youth-title">
       <h2 id="youth-title">Juvenile justice and youth programs</h2>
@@ -431,8 +432,8 @@ def professional():
 def supervision():
     body = page_head(
         "BCBA Fieldwork Supervision",
-        f"{JESSIE}, {CREDS}, welcomes supervision inquiries through SupervisionSpot, "
-        "a platform she’s developing for trainees and fieldwork supervisors.",
+        f"{JESSIE}, {CREDS}, welcomes inquiries from individual trainees and university cohorts "
+        f"through {ext(SUPERVISIONSPOT, 'SupervisionSpot')}.",
     ) + f"""
 <div class="page-body">
   <div class="wrap">
