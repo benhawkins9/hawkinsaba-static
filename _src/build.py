@@ -347,7 +347,8 @@ def home():
       </div>
 """) + split("about", "Meet Jessie", f"""
       <p class="creds">{JESSIE}, {CREDS}</p>
-      <p>Jessie is a Board Certified Behavior Analyst, Mississippi Licensed Behavior Analyst, and behavior specialist.</p>
+      <p>Jessie is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst. She taught special education and led individual social-emotional learning sessions at the Mary C. O’Keefe Cultural Arts Center. She earned her M.Ed. in Curriculum and Instruction from the University of Mississippi, with an emphasis in special education.</p>
+      <p>Jessie works directly with children and teens and partners with caregivers and school teams on goals that matter in daily life, from communicating needs to managing changes in routine. She is building SupervisionSpot for BCBA trainees and supervisors and developing partnerships in juvenile justice and youth programs.</p>
 """) + split("insurance", "Fees &amp; Insurance", f"""
       <p><strong>${PRIVATE_PAY_FEE} per individual ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
       <p>For insurance questions about ABA related to an autism diagnosis, text Jessie with your plan name. She can review coverage and any prior authorization requirements.</p>
