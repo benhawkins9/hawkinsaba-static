@@ -7,9 +7,10 @@ Plain static site, rebuilt 11/30/26 from Jessie's email "website notes for claud
 - One background colour, with no cards or boxes.
 - The footer no longer has a logo.
 
-The homepage shows the Nested Therapy appointment address and hours, the private-pay rate
-and the text number. The footer links to professional services and gives the existing legal attribution. Services, Meet Jessie, Fees &
-Insurance and Contact are in the main navigation. Professional Inquiries and BCBA Fieldwork Supervision have their own pages.
+The homepage introduces ABA therapy, behavior consultation, and BCBA supervision. It lists
+family and professional services and links to ABA Therapy & Caregiver Training, Behavior
+Consultation & Partnerships, and BCBA Fieldwork Supervision. The Nested Therapy appointment
+address and hours, private-pay rate and text number are near the top.
 
 ## How to edit
 - Page content lives in `_src/build.py`. Edit it, then run `python3 -I _src/build.py` from this
