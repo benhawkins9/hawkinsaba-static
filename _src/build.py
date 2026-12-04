@@ -326,9 +326,10 @@ def home():
   </div>
 </section>
 """ + split("services", "Services", f"""
-      <p>Applied behavior analysis (ABA) helps children practice skills like asking for help or handling changes in routine. Caregiver training helps families practice at home.</p>
-      <p><strong>ABA at school.</strong> With school approval, one-on-one sessions may be available during the school day or aftercare. <a href="{SMS}">Text Jessie to ask about your school.</a></p>
-      <p>At the first visit, Jessie gets to know your child and talks with you about your goals.</p>
+      <p><strong>Individual ABA therapy.</strong> Jessie provides one-on-one applied behavior analysis (ABA) with treatment goals tailored to each child. Sessions may focus on communication, social skills, emotional regulation, or independence in daily routines. Jessie tracks progress and adjusts strategies as needed.</p>
+      <p><strong>Caregiver training.</strong> Jessie coaches caregivers on strategies they can use at home to support treatment goals and help their child use new skills in everyday routines.</p>
+      <p><strong>School-based ABA.</strong> With school approval, sessions may be available during the school day or aftercare. <a href="{SMS}">Text Jessie to ask about your school.</a></p>
+      <p><strong>First visit.</strong> Jessie meets with you and your child to learn about your priorities and discuss next steps.</p>
 """) + split("about", "Meet Jessie", f"""
       <p class="creds">{JESSIE}, {CREDS}</p>
       <p>Jessie is a Board Certified Behavior Analyst, Mississippi Licensed Behavior Analyst, and behavior specialist.</p>
