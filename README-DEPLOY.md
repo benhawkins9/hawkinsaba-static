@@ -7,11 +7,10 @@ Plain static site, rebuilt 11/30/26 from Jessie's email "website notes for claud
 - One background colour, with no cards or boxes.
 - The footer no longer has a logo.
 
-The homepage introduces ABA therapy, behavior consultation, and BCBA supervision. It lists
-family and professional services and links to ABA Therapy & Caregiver Training, Behavior
-Consultation & Partnerships, and BCBA Fieldwork Supervision. Appointment location information,
-the private-pay rate and the text number are near the top. Jessie confirms the specific location
-and arrival instructions when a family schedules.
+The homepage links to ABA therapy and caregiver training, special education and school
+behavior support, youth justice partnerships, and BCBA fieldwork supervision. Appointment
+locations and the text number are near the top. Private-pay rates and payments are linked
+from Fees & Insurance. Jessie confirms the location and arrival instructions when a family schedules.
 
 ## How to edit
 - Page content lives in `_src/build.py`. Edit it, then run `python3 -I _src/build.py` from this
