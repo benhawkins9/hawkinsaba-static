@@ -348,7 +348,7 @@ def home():
   <div class="wrap hero-grid">
     <div>
       <h1 id="hero-title">Behavioral Support</h1>
-      <p class="hero-lead">Jessie works with children and teens from Pre&#8209;K through age 19, their caregivers, and school teams. Services include one-on-one applied behavior analysis (ABA), caregiver training, school-based behavior consultation, and BCBA fieldwork supervision.</p>
+      <p class="hero-lead">Jessie works with children and teens from Pre&#8209;K through age 19, their caregivers, and school teams. She provides one-on-one applied behavior analysis (ABA), caregiver training, and school-based behavior consultation.</p>
       <div class="hero-actions">
         {texting}
         <a href="#services">See services</a>
