@@ -18,8 +18,8 @@ FONTS = SRC / "fonts"
 
 def share_image():
     W, H, M = 1200, 630, 80
-    ivory, blue = (248, 245, 237), (25, 55, 70)
-    muted, rainwater = (78, 98, 105), (82, 120, 135)
+    ivory, blue = (247, 244, 237), (25, 55, 70)
+    muted, rainwater = (78, 98, 105), (77, 113, 128)
     img = Image.new("RGB", (W, H), ivory)
     draw = ImageDraw.Draw(img)
 
@@ -63,20 +63,8 @@ def share_image():
 
 
 def touch_icon():
-    scale = 4
-    size = 180
-    icon = Image.new("RGB", (size * scale, size * scale), "#f8f5ed")
-    draw = ImageDraw.Draw(icon)
-
-    def box(x1, y1, x2, y2):
-        return tuple(point * scale for point in (x1, y1, x2, y2))
-
-    draw.rounded_rectangle(box(40, 31, 58, 149), radius=3 * scale, fill="#193746")
-    draw.rounded_rectangle(box(122, 31, 140, 149), radius=3 * scale, fill="#193746")
-    draw.line([(57 * scale, 104 * scale), (123 * scale, 76 * scale)], fill="#426b78", width=6 * scale)
-    for x, y in ((71, 98), (90, 90), (109, 82)):
-        draw.ellipse(box(x - 5, y - 5, x + 5, y + 5), fill="#426b78")
-    icon.resize((size, size), Image.LANCZOS).save(ROOT / "apple-touch-icon.png", optimize=True)
+    with Image.open(ORIG / "hawkins-square-h.png") as icon:
+        icon.resize((180, 180), Image.LANCZOS).save(ROOT / "apple-touch-icon.png", optimize=True)
 
 
 if __name__ == "__main__":

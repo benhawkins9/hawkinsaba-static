@@ -7,9 +7,9 @@ Plain static site, rebuilt 11/30/26 from Jessie's email "website notes for claud
 - One background colour, with no cards or boxes.
 - The footer no longer has a logo.
 
-The family preview uses Hawkins Behavioral Services, with Services, Meet Jessie, Fees &
-Insurance and Contact in the main navigation. The legal name remains in the footer pending
-confirmation of the registered name. Professional inquiries have their own homepage section.
+The family preview uses Hawkins Behavioral Services. The homepage shows the visit address,
+appointment hours, private-pay rate and text number at the top. Services, Meet Jessie, Fees &
+Insurance and Contact are in the main navigation. The footer links to Professional Inquiries.
 
 ## How to edit
 - Page content lives in `_src/build.py`. Edit it, then run `python3 -I _src/build.py` from this
@@ -20,8 +20,9 @@ confirmation of the registered name. Professional inquiries have their own homep
 - Styles are in `assets/styles.css` and the mobile-menu script is `assets/site.js`. After
   editing either one, bump `ASSET_VER` in build.py and rebuild.
 - `python3 _src/make_images.py` refreshes `images/og-share.jpg` and the Apple touch icon.
-  When the review wordmark is approved, update the SVG in `images/` and the matching
-  transparent PNG in `_src/originals/` before rebuilding the share image.
+  The header and share image use the Primary logo from the brand package. The favicon and
+  touch icon use the Square H. Update the SVGs and their matching PNGs in `_src/originals/`
+  before rebuilding if the brand files change.
 - Fonts (Inter, plus Newsreader at optical size 36) are self-hosted in `assets/fonts/`.
   The site makes no third-party requests.
 
@@ -35,10 +36,6 @@ unfinished.
 - `NPP_URL` adds the Notice of Privacy Practices to /privacy.
 - `EMAIL_LIVE` shows jessie@hawkinsaba.com in the contact section, footer and schema. It's
   off until the mailbox can receive and reply to a test message.
-- `NESTED_PHOTOS` adds up to two photos of Nested Therapy to the Contact section. Put the
-  files in `images/` as `.webp`. Use only photos Jessie or Ben took, or that Nested says
-  the practice may use. Don't copy them from Google Maps or Nested's Google profile,
-  because those photos belong to whoever uploaded them.
 
 ## Deployment (Vercel)
 - Project `hawkinsaba-static` (benhawkins9s-projects): https://hawkinsaba-static.vercel.app
@@ -71,7 +68,7 @@ the scripts that built it are in `..\archive\hawkinsaba-static-pass2-2026-11-30.
    Practices.
 5. Get a larger original of Jessie's photo. The current one is 459px, which is a little
    soft now that it is the large photo in the hero.
-6. Add photos of Nested (`NESTED_PHOTOS`), either phone photos or ones Nested approves.
+6. Confirm the entrance and waiting instructions at Nested Therapy.
 7. Test the text links on an iPhone and an Android phone.
 8. Have Jessie read the Client Rights & Notices page. Its Good Faith Estimate section is a
    third-person version of the CMS sample notice (revised 8/2023). The page also points to
