@@ -23,16 +23,14 @@ SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
 ASSET_VER = "20261204f"  # bump after editing assets/styles.css or assets/site.js
 
-# ---- Public brand, legal name and appointment location ----------------------
+# ---- Public brand, legal name and practice base -----------------------------
 NAME = "Hawkins Behavioral Services"
 LEGAL_NAME = "Hawkins ABA Therapy, LLC"
 CREDS = "M.Ed., BCBA, LBA"
 JESSIE = "Jessie Pinkerton Hawkins"
 PRIVATE_PAY_FEE = 125
 TEXT_JESSIE = "Text Jessie at (228) 218-2629"
-LOCATED_AT = "Nested Therapy"
-STREET = "1508 Government Street"
-CITY, REGION, ZIP = "Ocean Springs", "MS", "39564"
+CITY, REGION = "Ocean Springs", "MS"
 PHONE = "228-218-2629"
 SMS = "sms:+12282182629"
 EMAIL = "jessie@hawkinsaba.com"
@@ -314,9 +312,8 @@ def home():
         <a href="#services">See services</a>
       </div>
       <section class="visit-details" id="therapy-visits" aria-labelledby="therapy-visits-title">
-        <h2 id="therapy-visits-title">Therapy appointments at {LOCATED_AT}</h2>
-        <p>{STREET}, {CITY}, {REGION} {ZIP}</p>
-        <p>Monday, Tuesday, and Friday afternoons by appointment.</p>
+        <h2 id="therapy-visits-title">Appointment Locations</h2>
+        <p>In-person appointments are available in {CITY}. School-based sessions may also be arranged with the school’s approval. Jessie will confirm your location and arrival instructions when you schedule.</p>
         <p><strong>${PRIVATE_PAY_FEE}</strong> per individual private-pay ABA session.</p>
       </section>
     </div>
@@ -373,7 +370,7 @@ def family_aba():
     <section class="block" id="individual-aba" aria-labelledby="individual-title">
       <h2 id="individual-title">Individual ABA Therapy</h2>
       <p>Jessie provides one-on-one applied behavior analysis (ABA) with treatment goals tailored to each child. Sessions may focus on communication, social skills, emotional regulation, or independence in daily routines. Jessie tracks progress and adjusts strategies as needed.</p>
-      <p>Appointments at {LOCATED_AT} in {CITY} are available Monday, Tuesday, and Friday afternoons.</p>
+      <p>Jessie will confirm your appointment location and arrival instructions when you schedule.</p>
     </section>
     <section class="block" id="caregiver-training" aria-labelledby="caregiver-title">
       <h2 id="caregiver-title">Caregiver Training</h2>
@@ -386,7 +383,7 @@ def family_aba():
     <section class="block" aria-labelledby="first-visit-title">
       <h2 id="first-visit-title">Your First Visit</h2>
       <p>Jessie meets with you and your child to learn about your priorities and discuss next steps.</p>
-      <p>Individual private-pay ABA sessions are ${PRIVATE_PAY_FEE}. See <a href="/#insurance">fees and insurance</a> or <a href="/#therapy-visits">visit location and hours</a>.</p>
+      <p>Individual private-pay ABA sessions are ${PRIVATE_PAY_FEE}. See <a href="/#insurance">fees and insurance</a> or <a href="/#therapy-visits">appointment locations</a>.</p>
       <p><a class="btn" href="{SMS}">{TEXT_JESSIE}</a></p>
     </section>
   </div>

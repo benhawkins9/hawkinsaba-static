@@ -9,8 +9,9 @@ Plain static site, rebuilt 11/30/26 from Jessie's email "website notes for claud
 
 The homepage introduces ABA therapy, behavior consultation, and BCBA supervision. It lists
 family and professional services and links to ABA Therapy & Caregiver Training, Behavior
-Consultation & Partnerships, and BCBA Fieldwork Supervision. The Nested Therapy appointment
-address and hours, private-pay rate and text number are near the top.
+Consultation & Partnerships, and BCBA Fieldwork Supervision. Appointment location information,
+the private-pay rate and the text number are near the top. Jessie confirms the specific location
+and arrival instructions when a family schedules.
 
 ## How to edit
 - Page content lives in `_src/build.py`. Edit it, then run `python3 -I _src/build.py` from this
@@ -69,7 +70,7 @@ the scripts that built it are in `..\archive\hawkinsaba-static-pass2-2026-11-30.
    Practices.
 5. Get a larger original of Jessie's photo. The current one is 459px, which is a little
    soft now that it is the large photo in the hero.
-6. Confirm the entrance and waiting instructions at Nested Therapy.
+6. Confirm the arrival instructions for each appointment location before sharing them with families.
 7. Test the text links on an iPhone and an Android phone.
 8. Have Jessie read the Client Rights & Notices page. Its Good Faith Estimate section is a
    third-person version of the CMS sample notice (revised 8/2023). The page also points to
