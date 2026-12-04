@@ -349,9 +349,8 @@ def home():
       </div>
 """) + split("about", "Meet Jessie", f"""
       <p class="creds">{JESSIE}, {CREDS}</p>
-      <p>Jessie is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst. She assesses each child’s strengths and support needs, including what happens before and after behavior that gets in the way of learning or participation. She uses those findings and the family’s priorities to develop an individualized ABA treatment plan with measurable goals.</p>
-      <p>Jessie tracks progress during sessions and uses the data to refine treatment. She coaches caregivers and consults with school teams on how to put those strategies into practice at home and in the classroom.</p>
-      <p>Jessie earned her B.B.A. at the University of Houston, her M.Ed. in Curriculum and Instruction at the University of Mississippi (Ole Miss), and her graduate certificate in applied behavior analysis at Mississippi State University.</p>
+      <p>Jessie is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst. Her background as a special education teacher informs her work with families and school teams. She also welcomes <a href="/supervision">BCBA fieldwork supervision inquiries</a> through SupervisionSpot.</p>
+      <p>She earned a B.B.A. from the University of Houston, an M.Ed. in Curriculum and Instruction with an emphasis in special education from the University of Mississippi (Ole Miss), and a graduate certificate in applied behavior analysis from Mississippi State University.</p>
 """) + split("insurance", "Fees &amp; Insurance", f"""
       <p><strong>${PRIVATE_PAY_FEE} per individual private-pay ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
       <p>For insurance questions about ABA related to an autism diagnosis, text Jessie with your plan name. She can review coverage and any prior authorization requirements.</p>
@@ -377,7 +376,8 @@ def family_aba():
   <div class="wrap">
     <section class="block" id="individual-aba" aria-labelledby="individual-title">
       <h2 id="individual-title">Individual ABA Therapy</h2>
-      <p>Jessie provides one-on-one applied behavior analysis (ABA) with treatment goals tailored to each child. Sessions may focus on communication, social skills, emotional regulation, or independence in daily routines. Jessie tracks progress and adjusts strategies as needed.</p>
+      <p>Jessie provides one-on-one applied behavior analysis (ABA) for children and teens. She assesses each child’s strengths and support needs. When behavior gets in the way of learning or participation, she looks at what happens before and after it to understand what may be contributing.</p>
+      <p>Jessie uses what she learns and the family’s priorities to develop an individualized treatment plan. Goals are measurable and may focus on communication, social skills, emotional regulation, or independence in daily routines. She tracks progress during sessions and uses the data to adjust the plan.</p>
       <p>Jessie will confirm your appointment location and arrival instructions when you schedule.</p>
     </section>
     <section class="block" id="caregiver-training" aria-labelledby="caregiver-title">
