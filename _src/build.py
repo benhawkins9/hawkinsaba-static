@@ -85,7 +85,7 @@ NAV = [
         ("School-Based Behavior Consultation", "/professional#school-title"),
         ("Behavior Consultation for Organizations", "/professional#organizations-title"),
         ("BCBA Fieldwork Supervision", "/supervision"),
-        ("Youth Program Partnerships", "/professional#youth-title"),
+        ("Juvenile Justice & Youth Program Partnerships", "/professional#youth-title"),
     ]),
     ("Meet Jessie", "/#about"),
     ("Fees & Insurance", [
