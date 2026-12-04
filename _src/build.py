@@ -22,7 +22,7 @@ from urllib.parse import urlencode
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
-ASSET_VER = "20261204h"  # bump after editing assets/styles.css or assets/site.js
+ASSET_VER = "20261204i"  # bump after editing assets/styles.css or assets/site.js
 BRAND_VER = "20261204b"  # bump after updating the logo, icons or share image
 
 # ---- Public brand and practice base -----------------------------------------
@@ -175,15 +175,9 @@ def footer():
       Based in {CITY}, {REGION}<br>
       <a href="{SMS}" aria-label="Text {PHONE}">{PHONE}</a>{email}
     </div>
-    <nav class="footer-links" aria-label="Client resources and notices">
-      <a href="/client-forms">Client Forms</a>
-      <a href="/payments">Payments</a>
-      <a id="professional" href="/professional">Professional inquiries</a>
-      <a href="/supervision">BCBA Fieldwork Supervision</a>
-      <a href="/privacy">Privacy notices</a>
-      <a href="/client-rights">Client rights</a>
-      <a href="/client-rights#credentials">Credential verification</a>
-      <a href="/client-rights#good-faith-estimate">Good Faith Estimate</a>
+    <nav class="footer-links" aria-label="Client notices">
+      <a href="/privacy">Privacy Notices</a>
+      <a href="/client-rights">Client Rights</a>
     </nav>
   </div>
   <div class="wrap footer-base">
@@ -403,7 +397,7 @@ def home():
             <li><a href="/aba-therapy#school-aba">School-Based ABA Therapy</a></li>
           </ul>
         </div>
-        <div>
+        <div id="professional">
           <h3>For schools, organizations &amp; trainees</h3>
           <ul class="service-links" role="list">
             <li><a href="/professional#school-title">School-Based Behavior Consultation</a></li>
@@ -411,12 +405,14 @@ def home():
             <li><a href="/supervision">BCBA Fieldwork Supervision</a></li>
             <li><a href="/professional#youth-title">Juvenile Justice &amp; Youth Program Partnerships</a></li>
           </ul>
+          <p><a href="/professional">Professional inquiries</a></p>
         </div>
       </div>
 """) + split("about", "Meet Jessie", f"""
       <p class="creds">{JESSIE}, {CREDS}</p>
       <p>Jessie is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst. She previously worked as a special education teacher and a behavior specialist. She also welcomes BCBA fieldwork supervision inquiries through {ext(SUPERVISIONSPOT, "SupervisionSpot")}.</p>
       <p>She earned a B.B.A. from the University of Houston, an M.Ed. in Curriculum and Instruction with an emphasis in special education from the University of Mississippi (Ole Miss), and a graduate certificate in applied behavior analysis from Mississippi State University.</p>
+      <p><a href="/client-rights#credentials">Verify Jessie’s credentials</a></p>
 """) + split("insurance", "Fees &amp; Insurance", f"""
       <p><strong>${PRIVATE_PAY_FEE} per individual private-pay ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
       <p>For insurance questions about ABA related to an autism diagnosis, text Jessie with your plan name. Jessie checks coverage and any prior authorization requirements before scheduling an insurance-funded visit.</p>
@@ -424,7 +420,7 @@ def home():
 """) + split("contact", "Contact", f"""
       <p>Text Jessie to ask about appointments, school services, or supervision. Save medical information and insurance documents for secure intake.</p>
       <p>{texting}</p>{email}
-      <p><a href="/client-forms">How to complete client forms</a></p>
+      <p><a href="/client-forms">Client Forms and intake instructions</a></p>
 """)
     return write_page(
         "index", f"ABA Therapy in Ocean Springs, MS | {NAME}",
