@@ -24,9 +24,8 @@ LASTMOD = "2026-12-04"
 ASSET_VER = "20261204g"  # bump after editing assets/styles.css or assets/site.js
 BRAND_VER = "20261204b"  # bump after updating the logo, icons or share image
 
-# ---- Public brand, legal name and practice base -----------------------------
+# ---- Public brand and practice base -----------------------------------------
 NAME = "Hawkins Behavioral Services"
-LEGAL_NAME = "Hawkins ABA Therapy, LLC"
 CREDS = "M.Ed., BCBA, LBA"
 JESSIE = "Jessie Pinkerton Hawkins"
 PORTRAIT = "jessie-hawkins-rainwater.webp"
@@ -176,7 +175,7 @@ def footer():
     </nav>
   </div>
   <div class="wrap footer-base">
-    <p>&copy; 2026 {e(LEGAL_NAME)}</p>
+    <p>&copy; 2026 {e(NAME)}</p>
   </div>
 </footer>"""
 
@@ -347,8 +346,9 @@ def home():
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <h1 id="hero-title">Behavioral Support</h1>
-      <p class="hero-lead">Jessie works with children and teens from Pre&#8209;K through age 19, their caregivers, and school teams. She provides one-on-one applied behavior analysis (ABA), caregiver training, and school-based behavior consultation.</p>
+      <h1 id="hero-title">Behavioral Services &amp; Supervision</h1>
+      <p class="hero-lead">Jessie provides behavioral support and one-on-one applied behavior analysis (ABA) for children and teens from Pre&#8209;K through age 19. She also offers caregiver training and behavior consultation for schools and organizations.</p>
+      <p class="hero-lead">Connect with Jessie through SupervisionSpot for BCBA fieldwork supervision. She also welcomes partnership inquiries as she develops her work in juvenile justice and youth programs.</p>
       <div class="hero-actions">
         {texting}
         <a href="#services">See services</a>
