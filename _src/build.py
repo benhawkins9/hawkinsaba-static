@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
-ASSET_VER = "20261204e"  # bump after editing assets/styles.css or assets/site.js
+ASSET_VER = "20261204f"  # bump after editing assets/styles.css or assets/site.js
 
 # ---- Public brand, legal name and appointment location ----------------------
 NAME = "Hawkins Behavioral Services"
@@ -307,7 +307,6 @@ def home():
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div>
-      <p class="hero-location">Based in {CITY}, {REGION}</p>
       <h1 id="hero-title">ABA Therapy &amp; Consultation</h1>
       <p class="hero-lead">One-on-one applied behavior analysis (ABA) for children and teens, Pre&#8209;K through age 19, plus caregiver training, school consultation, and BCBA fieldwork supervision.</p>
       <div class="hero-actions">
