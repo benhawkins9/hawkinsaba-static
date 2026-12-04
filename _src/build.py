@@ -6,7 +6,8 @@ This file holds the page content. Edit it, then run from the site folder:
     python3 -I _src/build.py
 
 It rewrites index.html, client-forms.html, payments.html, privacy.html,
-client-rights.html, professional.html, supervision.html, 404.html and sitemap.xml. Edit assets/styles.css,
+client-rights.html, aba-therapy.html, professional.html, supervision.html,
+404.html and sitemap.xml. Edit assets/styles.css,
 assets/site.js, images and vercel.json directly. The wording follows
 Jessie's revision notes ("website notes for claude", 11/30/26). On 12/1/26 Ben
 asked for a simpler homepage with Jessie's photo in the hero. Keep it in the
@@ -20,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
-ASSET_VER = "20261204c"  # bump after editing assets/styles.css or assets/site.js
+ASSET_VER = "20261204d"  # bump after editing assets/styles.css or assets/site.js
 
 # ---- Public brand, legal name and appointment location ----------------------
 NAME = "Hawkins Behavioral Services"
@@ -123,6 +124,7 @@ def footer():
   <div class="wrap footer-inner">
     <div class="footer-contact">
       <strong>{e(NAME)}</strong><br>
+      Based in {CITY}, {REGION}<br>
       <a href="{SMS}" aria-label="Text {PHONE}">{PHONE}</a>{email}
     </div>
     <nav class="footer-links" aria-label="Notices">
@@ -237,7 +239,7 @@ def write_page(slug, title, desc, body, current=None, index=True):
 <meta property="og:image" content="{SITE}/images/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(NAME)}: ABA therapy and caregiver training with {e(JESSIE)} in Ocean Springs, MS">
+<meta property="og:image:alt" content="{e(NAME)}: ABA therapy, behavior consultation, and BCBA fieldwork supervision with {e(JESSIE)}">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -305,11 +307,15 @@ def home():
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <h1 id="hero-title">ABA Therapy and Caregiver Training in Ocean Springs</h1>
-      <p class="hero-lead">One-on-one ABA for children and teens, Pre-K through age 19.</p>
-      {texting}
+      <p class="hero-location">Based in {CITY}, {REGION}</p>
+      <h1 id="hero-title">ABA Therapy, Behavior Consultation &amp; BCBA Supervision</h1>
+      <p class="hero-lead">One-on-one ABA and caregiver training for families with children and teens, Pre-K through age 19.</p>
+      <div class="hero-actions">
+        {texting}
+        <a href="#services">View services</a>
+      </div>
     </div>
-    <dl class="hero-facts">
+    <dl class="hero-facts" id="therapy-visits">
       <div><dt>Therapy visits</dt><dd>{LOCATED_AT}<br>{STREET}<br>{CITY}, {REGION} {ZIP}</dd></div>
       <div><dt>At Nested</dt><dd>Mon, Tue &amp; Fri afternoons<br>By appointment</dd></div>
       <div><dt>Private pay</dt><dd>${PRIVATE_PAY_FEE} per individual ABA session</dd></div>
@@ -320,12 +326,25 @@ def home():
     </figure>
   </div>
 </section>
-""" + split("services", "Services", f"""
-      <p><strong>Individual ABA therapy.</strong> Jessie provides one-on-one applied behavior analysis (ABA) with treatment goals tailored to each child. Sessions may focus on communication, social skills, emotional regulation, or independence in daily routines. Jessie tracks progress and adjusts strategies as needed.</p>
-      <p><strong>Caregiver training.</strong> Jessie coaches caregivers on strategies they can use at home to support treatment goals and help their child use new skills in everyday routines.</p>
-      <p><strong>School-based ABA.</strong> With school approval, sessions may be available during the school day or aftercare. <a href="{SMS}">Text Jessie to ask about your school.</a></p>
-      <p><strong>First visit.</strong> Jessie meets with you and your child to learn about your priorities and discuss next steps.</p>
-      <p>For trainees and university programs, see <a href="/supervision">BCBA Fieldwork Supervision</a>.</p>
+""" + split("services", "Services", """
+      <div class="service-groups">
+        <div>
+          <h3>For families</h3>
+          <ul class="service-links" role="list">
+            <li><a href="/aba-therapy#individual-aba">Individual ABA Therapy</a></li>
+            <li><a href="/aba-therapy#caregiver-training">Caregiver Training</a></li>
+            <li><a href="/aba-therapy#school-aba">School-Based ABA Therapy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>For professionals</h3>
+          <ul class="service-links" role="list">
+            <li><a href="/professional#school-title">School-Based Behavior Consultation</a></li>
+            <li><a href="/supervision">BCBA Fieldwork Supervision</a></li>
+            <li><a href="/professional#youth-title">Juvenile Justice &amp; Youth Program Partnerships</a></li>
+          </ul>
+        </div>
+      </div>
 """) + split("about", "Meet Jessie", f"""
       <p class="creds">{JESSIE}, {CREDS}</p>
       <p>Jessie is a Board Certified Behavior Analyst, Mississippi Licensed Behavior Analyst, and behavior specialist.</p>
@@ -338,21 +357,55 @@ def home():
 """)
     return write_page(
         "index", f"ABA Therapy in Ocean Springs, MS | {NAME}",
-        ("ABA therapy and caregiver training in Ocean Springs, MS, with Jessie Pinkerton Hawkins, "
-         "BCBA, LBA, for children and teens from Pre-K through age 19. Text Jessie to get started."),
+        ("ABA therapy and caregiver training in Ocean Springs, MS, plus school-based behavior "
+         "consultation and BCBA fieldwork supervision with Jessie Pinkerton Hawkins."),
+        body)
+
+
+def family_aba():
+    body = page_head(
+        "ABA Therapy &amp; Caregiver Training",
+        "Individualized support for children and teens from Pre-K through age 19 and the people who care for them.",
+    ) + f"""
+<div class="page-body">
+  <div class="wrap">
+    <section class="block" id="individual-aba" aria-labelledby="individual-title">
+      <h2 id="individual-title">Individual ABA Therapy</h2>
+      <p>Jessie provides one-on-one applied behavior analysis (ABA) with treatment goals tailored to each child. Sessions may focus on communication, social skills, emotional regulation, or independence in daily routines. Jessie tracks progress and adjusts strategies as needed.</p>
+      <p>Appointments at {LOCATED_AT} in {CITY} are available Monday, Tuesday, and Friday afternoons.</p>
+    </section>
+    <section class="block" id="caregiver-training" aria-labelledby="caregiver-title">
+      <h2 id="caregiver-title">Caregiver Training</h2>
+      <p>Jessie coaches caregivers on strategies they can use at home to support treatment goals and help their child use new skills in everyday routines.</p>
+    </section>
+    <section class="block" id="school-aba" aria-labelledby="school-aba-title">
+      <h2 id="school-aba-title">School-Based ABA Therapy</h2>
+      <p>With school approval, individual sessions may be available on campus during the school day or aftercare. <a href="{SMS}">Text Jessie to ask about your school</a>.</p>
+    </section>
+    <section class="block" aria-labelledby="first-visit-title">
+      <h2 id="first-visit-title">Your First Visit</h2>
+      <p>Jessie meets with you and your child to learn about your priorities and discuss next steps.</p>
+      <p>Individual private-pay ABA sessions are ${PRIVATE_PAY_FEE}. See <a href="/#insurance">fees and insurance</a> or <a href="/#therapy-visits">visit location and hours</a>.</p>
+      <p><a class="btn" href="{SMS}">{TEXT_JESSIE}</a></p>
+    </section>
+  </div>
+</div>"""
+    return write_page(
+        "aba-therapy", f"ABA Therapy & Caregiver Training in Ocean Springs, MS | {NAME}",
+        "Learn about one-on-one ABA therapy, caregiver training and school-based ABA for children and teens with Jessie Pinkerton Hawkins.",
         body)
 
 
 def professional():
     body = page_head(
-        "Professional inquiries",
-        f"{JESSIE}, {CREDS}. On-site consultation by arrangement.",
+        "Behavior Consultation &amp; Partnerships",
+        f"{JESSIE}, {CREDS}, is based in {CITY}, {REGION}, and provides on-site consultation by arrangement.",
     ) + f"""
 <div class="page-body">
   <div class="wrap">
     <section class="block" aria-labelledby="school-title">
       <h2 id="school-title">School-Based Behavior Consultation</h2>
-      <p>Schools can contact Jessie about behavior consultation and support for their teams.</p>
+      <p>Jessie consults with school teams about behavior support, classroom routines, and strategies staff can use consistently.</p>
     </section>
     <section class="block" aria-labelledby="fieldwork-title">
       <h2 id="fieldwork-title">BCBA Fieldwork Supervision</h2>
@@ -366,7 +419,7 @@ def professional():
   </div>
 </div>"""
     return write_page(
-        "professional", f"Professional Inquiries | {NAME}",
+        "professional", f"Behavior Consultation & Partnerships | {NAME}",
         "School-based behavior consultation, BCBA fieldwork supervision and youth-program partnership inquiries.",
         body)
 
@@ -575,7 +628,7 @@ def sitemap(urls):
 
 
 if __name__ == "__main__":
-    urls = [home(), client_forms(), payments(), privacy(), client_rights(), professional(), supervision()]
+    urls = [home(), family_aba(), professional(), supervision(), client_forms(), payments(), privacy(), client_rights()]
     not_found()
     sitemap(urls)
     print("built", len(urls) + 1, "pages:", ", ".join(urls))

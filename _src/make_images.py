@@ -40,18 +40,20 @@ def share_image():
     top = 86
     img.paste(logo, (M, top), logo)
 
-    serif = ImageFont.truetype(str(FONTS / "newsreader-36-400.ttf"), 66)
+    serif = ImageFont.truetype(str(FONTS / "newsreader-36-400.ttf"), 61)
     semi = ImageFont.truetype(str(FONTS / "inter-600.ttf"), 27)
     reg = ImageFont.truetype(str(FONTS / "inter-500.ttf"), 25)
-    y = top + lh + 46
-    for line in ("ABA Therapy and", "Caregiver Training"):
+    y = top + lh + 31
+    title_lines = ("ABA Therapy", "Behavior Consultation", "BCBA Supervision")
+    assert max(draw.textlength(line, font=serif) for line in title_lines) < photo_x - M - 24
+    for line in title_lines:
         draw.text((M - 3, y), line, font=serif, fill=blue)
-        y += 72
+        y += 61
     y += 22
     draw.rectangle([M, y, M + 2, y + 66], fill=rainwater)
     who = "Jessie Pinkerton Hawkins"
     draw.text((M + 20, y + 2), who, font=semi, fill=blue)
-    draw.text((M + 20, y + 40), "Ocean Springs, Mississippi", font=reg, fill=muted)
+    draw.text((M + 20, y + 40), "M.Ed., BCBA, LBA", font=reg, fill=muted)
 
     right_edge = M + 20 + draw.textlength(who, font=semi)
     assert right_edge < photo_x - 24, f"text runs into the photo ({right_edge})"
