@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261204b">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-36-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=20261204f">
-<script src="/assets/site.js?v=20261204f" defer></script>
+<link rel="stylesheet" href="/assets/styles.css?v=20261204g">
+<script src="/assets/site.js?v=20261204g" defer></script>
 <link rel="canonical" href="https://hawkinsaba.com/aba-therapy">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hawkins Behavioral Services">
@@ -98,6 +98,7 @@
           "@type": "EducationalOccupationalCredential",
           "name": "Board Certified Behavior Analyst (BCBA)",
           "credentialCategory": "certification",
+          "identifier": "1-26-2850591",
           "url": "https://www.bacb.com/verify-certification/",
           "recognizedBy": {
             "@type": "Organization",
@@ -162,18 +163,74 @@
   <div class="wrap header-inner">
     <a class="brand" href="/"><img src="/images/hawkins-wordmark.svg?v=20261204b" width="637" height="226" alt="Hawkins Behavioral Services home"></a>
     <nav class="nav" aria-label="Main">
-        <a href="/#services">Services</a>
+        <details class="nav-group" data-menu>
+          <summary>Services</summary>
+          <div class="nav-submenu">
+          <a href="/#services">All Services</a>
+          <a href="/aba-therapy" aria-current="page">Individual ABA Therapy</a>
+          <a href="/aba-therapy#caregiver-training">Caregiver Training</a>
+          <a href="/aba-therapy#school-aba">School-Based ABA Therapy</a>
+          <a href="/professional">Professional Inquiries</a>
+          <a href="/professional#school-title">School-Based Behavior Consultation</a>
+          <a href="/supervision">BCBA Fieldwork Supervision</a>
+          <a href="/professional#youth-title">Youth Program Partnerships</a>
+          </div>
+        </details>
         <a href="/#about">Meet Jessie</a>
-        <a href="/#insurance">Fees &amp; Insurance</a>
-        <a href="/#contact">Contact</a>
+        <details class="nav-group" data-menu>
+          <summary>Fees &amp; Insurance</summary>
+          <div class="nav-submenu">
+          <a href="/#insurance">Fees &amp; Insurance Overview</a>
+          <a href="/payments">Payments</a>
+          <a href="/client-rights#good-faith-estimate">Good Faith Estimates</a>
+          </div>
+        </details>
+        <details class="nav-group" data-menu>
+          <summary>Contact</summary>
+          <div class="nav-submenu">
+          <a href="/#contact">Contact Details</a>
+          <a href="/client-forms">Client Forms</a>
+          <a href="/privacy">Privacy Notices</a>
+          <a href="/client-rights">Client Rights &amp; Notices</a>
+          </div>
+        </details>
+        <a class="nav-text" href="sms:+12282182629">Text Jessie at (228) 218-2629</a>
     </nav>
-    <details class="menu">
+    <details class="menu" data-menu>
       <summary>Menu</summary>
       <nav class="menu-panel" aria-label="Main">
-        <a href="/#services">Services</a>
+        <details class="nav-group" data-menu>
+          <summary>Services</summary>
+          <div class="nav-submenu">
+          <a href="/#services">All Services</a>
+          <a href="/aba-therapy" aria-current="page">Individual ABA Therapy</a>
+          <a href="/aba-therapy#caregiver-training">Caregiver Training</a>
+          <a href="/aba-therapy#school-aba">School-Based ABA Therapy</a>
+          <a href="/professional">Professional Inquiries</a>
+          <a href="/professional#school-title">School-Based Behavior Consultation</a>
+          <a href="/supervision">BCBA Fieldwork Supervision</a>
+          <a href="/professional#youth-title">Youth Program Partnerships</a>
+          </div>
+        </details>
         <a href="/#about">Meet Jessie</a>
-        <a href="/#insurance">Fees &amp; Insurance</a>
-        <a href="/#contact">Contact</a>
+        <details class="nav-group" data-menu>
+          <summary>Fees &amp; Insurance</summary>
+          <div class="nav-submenu">
+          <a href="/#insurance">Fees &amp; Insurance Overview</a>
+          <a href="/payments">Payments</a>
+          <a href="/client-rights#good-faith-estimate">Good Faith Estimates</a>
+          </div>
+        </details>
+        <details class="nav-group" data-menu>
+          <summary>Contact</summary>
+          <div class="nav-submenu">
+          <a href="/#contact">Contact Details</a>
+          <a href="/client-forms">Client Forms</a>
+          <a href="/privacy">Privacy Notices</a>
+          <a href="/client-rights">Client Rights &amp; Notices</a>
+          </div>
+        </details>
+        <a class="nav-text" href="sms:+12282182629">Text Jessie at (228) 218-2629</a>
       </nav>
     </details>
   </div>
@@ -205,7 +262,22 @@
       <h2 id="first-visit-title">Your First Visit</h2>
       <p>Jessie meets with you and your child to learn about your priorities and discuss next steps.</p>
       <p>Individual private-pay ABA sessions are $125. See <a href="/#insurance">fees and insurance</a> or <a href="/#therapy-visits">appointment locations</a>.</p>
-      <p><a class="btn" href="sms:+12282182629">Text Jessie at (228) 218-2629</a></p>
+    </section>
+    <section class="block" id="service-contact" aria-labelledby="service-contact-title">
+      <h2 id="service-contact-title">Contact Jessie</h2>
+      <form class="contact-form" method="dialog" data-text-contact="sms:+12282182629" aria-describedby="contact-form-note" hidden>
+        <p>Enter your contact details to open a text you can review and send to Jessie.</p>
+        <div class="contact-fields">
+          <label>Name <input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+          <label>Phone <input name="phone" type="tel" autocomplete="tel" maxlength="32" required></label>
+        </div>
+        <p class="fine" id="contact-form-note">Save medical and insurance information for secure intake.</p>
+        <button class="btn" type="submit">Continue by text</button>
+        <p class="fine contact-fallback" aria-live="polite" hidden>If your text app opens without the message, you can copy it below.</p>
+        <label class="contact-draft" hidden>Message to copy <textarea readonly rows="4"></textarea></label>
+      </form>
+      <p class="fine"><a href="sms:+12282182629">Text Jessie at (228) 218-2629</a></p>
     </section>
   </div>
 </div>

@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
-ASSET_VER = "20261204f"  # bump after editing assets/styles.css or assets/site.js
+ASSET_VER = "20261204g"  # bump after editing assets/styles.css or assets/site.js
 BRAND_VER = "20261204b"  # bump after updating the logo, icons or share image
 
 # ---- Public brand, legal name and practice base -----------------------------
@@ -46,6 +46,7 @@ EMAIL_LIVE = False
 BACB = "https://www.bacb.com/"
 BACB_VERIFY = "https://www.bacb.com/verify-certification/"
 BACB_ETHICS = "https://www.bacb.com/ethics-information/reporting-to-ethics-department/"
+BCBA_NO = "1-26-2850591"
 SUPERVISIONSPOT = "https://www.supervisionspot.com/"
 LICENSE_NO = "261047"
 LICENSE_VERIFY = "https://www.msautismboard.ms.gov/secure/licenseverificationdetails.asp?ID=531"
@@ -66,10 +67,28 @@ FORMS = [
     #  "Background information needed before the first visit."),
 ]
 NAV = [
-    ("Services", "/#services"),
+    ("Services", [
+        ("All Services", "/#services"),
+        ("Individual ABA Therapy", "/aba-therapy"),
+        ("Caregiver Training", "/aba-therapy#caregiver-training"),
+        ("School-Based ABA Therapy", "/aba-therapy#school-aba"),
+        ("Professional Inquiries", "/professional"),
+        ("School-Based Behavior Consultation", "/professional#school-title"),
+        ("BCBA Fieldwork Supervision", "/supervision"),
+        ("Youth Program Partnerships", "/professional#youth-title"),
+    ]),
     ("Meet Jessie", "/#about"),
-    ("Fees & Insurance", "/#insurance"),
-    ("Contact", "/#contact"),
+    ("Fees & Insurance", [
+        ("Fees & Insurance Overview", "/#insurance"),
+        ("Payments", "/payments"),
+        ("Good Faith Estimates", "/client-rights#good-faith-estimate"),
+    ]),
+    ("Contact", [
+        ("Contact Details", "/#contact"),
+        ("Client Forms", "/client-forms"),
+        ("Privacy Notices", "/privacy"),
+        ("Client Rights & Notices", "/client-rights"),
+    ]),
 ]
 
 
@@ -97,10 +116,23 @@ def contact_ways():
 
 # ---- Shared page parts -------------------------------------------------------
 def nav_links(current):
-    links = []
-    for label, href in NAV:
+    def link(label, href):
         cur = ' aria-current="page"' if label == current else ""
-        links.append(f'<a href="{href}"{cur}>{e(label)}</a>')
+        return f'<a href="{href}"{cur}>{e(label)}</a>'
+
+    links = []
+    for label, destination in NAV:
+        if isinstance(destination, str):
+            links.append(link(label, destination))
+        else:
+            submenu = "\n          ".join(link(name, href) for name, href in destination)
+            links.append(f'''<details class="nav-group" data-menu>
+          <summary>{e(label)}</summary>
+          <div class="nav-submenu">
+          {submenu}
+          </div>
+        </details>''')
+    links.append(f'<a class="nav-text" href="{SMS}">{TEXT_JESSIE}</a>')
     return "\n        ".join(links)
 
 
@@ -113,7 +145,7 @@ def header(current):
     <nav class="nav" aria-label="Main">
         {links}
     </nav>
-    <details class="menu">
+    <details class="menu" data-menu>
       <summary>Menu</summary>
       <nav class="menu-panel" aria-label="Main">
         {links}
@@ -198,6 +230,7 @@ def person():
             {"@type": "EducationalOccupationalCredential",
              "name": "Board Certified Behavior Analyst (BCBA)",
              "credentialCategory": "certification",
+             "identifier": BCBA_NO,
              "url": BACB_VERIFY,
              "recognizedBy": {"@type": "Organization",
                               "name": "Behavior Analyst Certification Board", "url": BACB}},
@@ -396,14 +429,14 @@ def family_aba():
       <h2 id="first-visit-title">Your First Visit</h2>
       <p>Jessie meets with you and your child to learn about your priorities and discuss next steps.</p>
       <p>Individual private-pay ABA sessions are ${PRIVATE_PAY_FEE}. See <a href="/#insurance">fees and insurance</a> or <a href="/#therapy-visits">appointment locations</a>.</p>
-      <p><a class="btn" href="{SMS}">{TEXT_JESSIE}</a></p>
     </section>
+    {service_contact()}
   </div>
 </div>"""
     return write_page(
         "aba-therapy", f"ABA Therapy & Caregiver Training in Ocean Springs, MS | {NAME}",
         "Learn about one-on-one ABA therapy, caregiver training and school-based ABA for children and teens with Jessie Pinkerton Hawkins.",
-        body)
+        body, current="Individual ABA Therapy")
 
 
 def professional():
@@ -424,14 +457,14 @@ def professional():
     <section class="block" aria-labelledby="youth-title">
       <h2 id="youth-title">Juvenile justice and youth programs</h2>
       <p>Jessie is developing work in this area and welcomes partnership inquiries.</p>
-      <p><a href="{SMS}">Text Jessie about a professional inquiry</a>.</p>
     </section>
+    {service_contact()}
   </div>
 </div>"""
     return write_page(
         "professional", f"Behavior Consultation & Partnerships | {NAME}",
         "School-based behavior consultation, BCBA fieldwork supervision and youth-program partnership inquiries.",
-        body)
+        body, current="Professional Inquiries")
 
 
 def supervision():
@@ -451,16 +484,13 @@ def supervision():
       <h2 id="universities-title">For colleges and universities</h2>
       <p>Program directors and practicum coordinators can contact Jessie about supervision for an upcoming BCBA trainee cohort. Include the expected cohort size and start date.</p>
     </section>
-    <section class="block" aria-labelledby="supervision-contact-title">
-      <h2 id="supervision-contact-title">Supervision inquiries</h2>
-      <p><a class="btn" href="{SMS}">Text Jessie about supervision</a></p>
-    </section>
+    {service_contact()}
   </div>
 </div>"""
     return write_page(
         "supervision", f"BCBA Fieldwork Supervision | {NAME}",
         "Ask Jessie Pinkerton Hawkins about BCBA fieldwork supervision through SupervisionSpot for individual trainees and university cohorts.",
-        body)
+        body, current="BCBA Fieldwork Supervision")
 
 
 def page_head(title, lede, extra=""):
@@ -470,6 +500,25 @@ def page_head(title, lede, extra=""):
     <p class="lede">{lede}</p>{extra}
   </div>
 </section>"""
+
+
+def service_contact():
+    return f"""<section class="block" id="service-contact" aria-labelledby="service-contact-title">
+      <h2 id="service-contact-title">Contact Jessie</h2>
+      <form class="contact-form" method="dialog" data-text-contact="{SMS}" aria-describedby="contact-form-note" hidden>
+        <p>Enter your contact details to open a text you can review and send to Jessie.</p>
+        <div class="contact-fields">
+          <label>Name <input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+          <label>Phone <input name="phone" type="tel" autocomplete="tel" maxlength="32" required></label>
+        </div>
+        <p class="fine" id="contact-form-note">Save medical and insurance information for secure intake.</p>
+        <button class="btn" type="submit">Continue by text</button>
+        <p class="fine contact-fallback" aria-live="polite" hidden>If your text app opens without the message, you can copy it below.</p>
+        <label class="contact-draft" hidden>Message to copy <textarea readonly rows="4"></textarea></label>
+      </form>
+      <p class="fine"><a href="{SMS}">{TEXT_JESSIE}</a></p>
+    </section>"""
 
 
 def client_forms():
@@ -553,7 +602,7 @@ def privacy():
     <h2 id="website-title">This website</h2>
     <ul class="plain-list">
       <li>This website does not use analytics, advertising pixels or tracking cookies.</li>
-      <li>It does not collect information through online forms.</li>
+      <li>The service-page contact form uses the details you enter to prepare a draft in your text app. The website does not store your entries.</li>
       <li>The website host may process standard technical information, such as IP addresses, to deliver and protect the site.</li>
       <li>Links to other websites, such as {others}, are covered by those websites’ own privacy policies.</li>
     </ul>
@@ -598,7 +647,7 @@ def client_rights():
     <h2 id="credentials-title">Credential verification</h2>
     <p>Jessie Hawkins’s credentials can be verified directly with the organizations that issue them.</p>
     <dl class="cred-list">
-      <div><dt>Board Certified Behavior Analyst (BCBA)</dt><dd>Issued by the Behavior Analyst Certification Board. {ext(BACB_VERIFY, "Search the BACB certificant registry")}</dd></div>
+      <div><dt>Board Certified Behavior Analyst (BCBA)</dt><dd>Certification #{BCBA_NO}, issued by the Behavior Analyst Certification Board. {ext(BACB_VERIFY, "Search the BACB certificant registry")}</dd></div>
       <div><dt>Mississippi Licensed Behavior Analyst (LBA)</dt><dd>License #{LICENSE_NO}, issued by the Mississippi Autism Board and listed under Jessica Pinkerton Hawkins. {ext(LICENSE_VERIFY, "View the license record")}</dd></div>
     </dl>
   </section>
