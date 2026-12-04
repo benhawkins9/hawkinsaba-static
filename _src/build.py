@@ -3,7 +3,7 @@
 
 This file holds the page content. Edit it, then run from the site folder:
 
-    py -I _src/build.py
+    python3 -I _src/build.py
 
 It rewrites index.html, client-forms.html, payments.html, privacy.html,
 client-rights.html, 404.html and sitemap.xml. Edit assets/styles.css,
@@ -19,24 +19,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
-LASTMOD = "2026-12-01"
-ASSET_VER = "20261201a"  # bump after editing assets/styles.css or assets/site.js
+LASTMOD = "2026-12-04"
+ASSET_VER = "20261204a"  # bump after editing assets/styles.css or assets/site.js
 
 # ---- Practice facts. Name, address and phone must match everywhere. --------
-NAME = "Hawkins ABA Therapy"
+NAME = "Hawkins Behavioral Services"
 LEGAL_NAME = "Hawkins ABA Therapy, LLC"
 CREDS = "M.Ed., BCBA, LBA"
-CREDS_FULL = "BBA, M.Ed., BCBA, LBA"
+JESSIE = "Jessie Pinkerton Hawkins"
+PRIVATE_PAY_FEE = 125
+TEXT_JESSIE = "Text Jessie at (228) 218-2629"
 LOCATED_AT = "Nested Therapy"
 STREET = "1508 Government Street"
 CITY, REGION, ZIP = "Ocean Springs", "MS", "39564"
 PHONE = "228-218-2629"
 SMS = "sms:+12282182629"
 EMAIL = "jessie@hawkinsaba.com"
-# hawkinsaba.com was not registered on 11/30/26, so this address cannot receive
-# mail yet. Set to True once a test message to it arrives.
+# Enable only after the mailbox receives and replies to a test message.
 EMAIL_LIVE = False
-MAPS = "https://www.google.com/maps/search/?api=1&query=1508+Government+Street+Ocean+Springs+MS+39564"
 
 BACB = "https://www.bacb.com/"
 BACB_VERIFY = "https://www.bacb.com/verify-certification/"
@@ -66,27 +66,10 @@ FORMS = [
 # ("/images/nested-entrance.webp", "Entrance to Nested Therapy on Government Street", 1200, 900),
 NESTED_PHOTOS = []
 
-FEES = [  # (service, duration, fee in dollars), exactly as in Jessie's notes
-    ("First Visit", "60 minutes", 125),
-    ("Individual ABA Therapy", "45 minutes", 125),
-    ("Three Individual ABA Therapy Sessions", "45 minutes each", 360),
-    ("Individual ABA Therapy + Caregiver Training", "60 minutes", 150),
-]
-FEE_NOTES = [
-    ("First Visit", "Includes a 15-minute caregiver consultation and a 45-minute "
-     "individual appointment with Ms. Jessie."),
-    ("Three-Session Package", "Three individual ABA therapy sessions at a discounted "
-     "total of $360."),
-    ("Individual ABA Therapy + Caregiver Training", "Includes 45 minutes of individual "
-     "therapy and 15 minutes of caregiver training."),
-]
-
 NAV = [
-    ("Home", "/"),
-    ("About", "/#about"),
-    ("Services & Fees", "/#services"),
-    ("Client Forms", "/client-forms"),
-    ("Payments", "/payments"),
+    ("Services", "/#services"),
+    ("Meet Jessie", "/#about"),
+    ("Fees & Insurance", "/#insurance"),
     ("Contact", "/#contact"),
 ]
 
@@ -127,7 +110,7 @@ def header(current):
     return f"""<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/"><img src="/images/logo-mauve.webp" width="520" height="205" alt="Hawkins ABA Therapy home"></a>
+    <a class="brand" href="/"><img src="/images/hawkins-wordmark.svg" width="637" height="223" alt="{e(NAME)} home"></a>
     <nav class="nav" aria-label="Main">
         {links}
     </nav>
@@ -167,29 +150,14 @@ def footer():
 
 # ---- Structured data -----------------------------------------------------------
 def organization():
-    offers = []
-    for (svc, dur, fee), detail in zip(FEES, [
-            "A 15-minute caregiver consultation and a 45-minute individual appointment",
-            "One-on-one session",
-            "Three individual sessions of 45 minutes each",
-            "45 minutes of individual therapy and 15 minutes of caregiver training"]):
-        offers.append({
-            "@type": "Offer",
-            "name": f"{svc} ({dur})",
-            "description": detail,
-            "price": f"{fee}.00",
-            "priceCurrency": "USD",
-            "itemOffered": {"@type": "Service", "name": "Caregiver Training" if "Caregiver" in svc
-                            else "Individual ABA Therapy"},
-        })
     org = {
         "@type": "MedicalBusiness",
         "@id": f"{SITE}/#organization",
         "name": NAME,
         "legalName": LEGAL_NAME,
         "url": f"{SITE}/",
-        "logo": {"@type": "ImageObject", "url": f"{SITE}/images/logo-mauve.webp",
-                 "width": 520, "height": 205},
+        "logo": {"@type": "ImageObject", "url": f"{SITE}/images/hawkins-wordmark.svg",
+                 "width": 637, "height": 223},
         "image": [f"{SITE}/images/og-share.jpg", f"{SITE}/images/jessie-hawkins.webp"],
         "description": ("Individualized ABA therapy and caregiver training for children and "
                         "adolescents in Ocean Springs, Mississippi, provided directly by "
@@ -203,7 +171,6 @@ def organization():
             "postalCode": ZIP,
             "addressCountry": "US",
         },
-        "hasMap": MAPS,
         "areaServed": [
             {"@type": "City", "name": "Ocean Springs",
              "containedInPlace": {"@type": "State", "name": "Mississippi"}},
@@ -214,10 +181,10 @@ def organization():
         "knowsAbout": ["Applied behavior analysis", "ABA therapy", "Behavioral intervention",
                        "Caregiver training", "Social-emotional development",
                        "Emotional regulation", "Social skills"],
-        "priceRange": "$125–$150",
+        "priceRange": f"${PRIVATE_PAY_FEE}",
         "currenciesAccepted": "USD",
-        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Session fees",
-                            "itemListElement": offers},
+        "makesOffer": {"@type": "Offer", "price": PRIVATE_PAY_FEE, "priceCurrency": "USD",
+                       "itemOffered": {"@type": "Service", "name": "Individual private-pay ABA session"}},
     }
     if EMAIL_LIVE:
         org["email"] = EMAIL
@@ -228,9 +195,9 @@ def person():
     return {
         "@type": "Person",
         "@id": f"{SITE}/#jessie",
-        "name": "Jessie Hawkins",
+        "name": JESSIE,
         "alternateName": "Jessica Pinkerton Hawkins",
-        "honorificSuffix": CREDS_FULL,
+        "honorificSuffix": CREDS,
         "jobTitle": "Board Certified Behavior Analyst",
         "description": ("Board Certified Behavior Analyst and Mississippi Licensed Behavior "
                         "Analyst providing individualized ABA therapy and caregiver training "
@@ -293,7 +260,7 @@ def write_page(slug, title, desc, body, current=None, index=True):
 <meta property="og:image" content="{SITE}/images/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hawkins ABA Therapy: individualized ABA therapy with Jessie Hawkins, M.Ed., BCBA, LBA, in Ocean Springs, Mississippi">
+<meta property="og:image:alt" content="{e(NAME)}: ABA therapy and caregiver training with {e(JESSIE)} in Ocean Springs, MS">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -308,7 +275,7 @@ def write_page(slug, title, desc, body, current=None, index=True):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#FAF6F0">
+<meta name="theme-color" content="#f8f5ed">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -326,31 +293,17 @@ def write_page(slug, title, desc, body, current=None, index=True):
 </body>
 </html>
 """
-    (ROOT / f"{slug}.html").write_text(html, encoding="utf-8", newline="\n")
+    with (ROOT / f"{slug}.html").open("w", encoding="utf-8", newline="\n") as page:
+        page.write(html)
     return url
 
 
 # ---- Reusable content blocks ---------------------------------------------------
-def fee_table():
-    rows = "\n".join(f"""    <tr>
-      <th scope="row"><span class="svc">{e(svc)}</span><span class="dur-inline">{e(dur)}</span></th>
-      <td class="col-dur">{e(dur)}</td>
-      <td class="col-fee"><span class="price">${fee}</span></td>
-    </tr>""" for svc, dur, fee in FEES)
-    return f"""<table class="fees">
-  <caption class="sr-only">Session fees</caption>
-  <thead>
-    <tr><th scope="col">Service</th><th scope="col" class="col-dur">Duration</th><th scope="col" class="col-fee">Fee</th></tr>
-  </thead>
-  <tbody>
-{rows}
-  </tbody>
-</table>"""
-
-
-def fee_notes():
-    items = "\n".join(f"  <div><dt>{e(t)}</dt><dd>{e(d)}</dd></div>" for t, d in FEE_NOTES)
-    return f'<dl class="fee-notes">\n{items}\n</dl>'
+def private_pay_rate():
+    return f"""<div class="private-rate">
+  <span>Individual private-pay ABA session</span>
+  <strong>${PRIVATE_PAY_FEE}</strong>
+</div>"""
 
 
 GFE_SUMMARY = """<p class="fine"><strong>Good Faith Estimate:</strong> clients who are uninsured or not using insurance have the right to receive a Good Faith Estimate of expected charges. <a href="/client-rights#good-faith-estimate">Read the notice</a></p>"""
@@ -383,114 +336,86 @@ def split(section_id, title, inner):
 
 # ---- Pages -----------------------------------------------------------------------
 def home():
-    areas = [
-        "Emotional and behavioral regulation",
-        "Social skills and interpersonal relationships",
-        "Self-management and impulse control",
-        "Coping skills and frustration tolerance",
-        "Behavioral flexibility and adaptability",
-        "Functional communication and self-advocacy",
-        "Problem-solving and decision-making",
-        "Behaviors that interfere with daily functioning",
-        "Independence and adaptive skill development",
-    ]
-    area_items = "\n".join(f"          <li>{e(a)}</li>" for a in areas)
-    email_row = (f'\n        <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>'
-                 if EMAIL_LIVE else "")
+    email = (f'<p class="secondary-contact">For general questions, email '
+             f'<a href="mailto:{EMAIL}">{EMAIL}</a>.</p>') if EMAIL_LIVE else ""
+    texting = f'<a class="btn" href="{SMS}">{TEXT_JESSIE}</a>'
     body = f"""
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
-    <figure class="hero-photo">
-      <img src="/images/jessie-hawkins.webp" width="459" height="459" alt="Jessie Hawkins, Board Certified Behavior Analyst" fetchpriority="high">
-    </figure>
     <div class="hero-text">
-      <h1 id="hero-title">Individualized ABA Therapy</h1>
-      <p class="hero-lead">Evidence-based behavioral therapy and caregiver training for children and adolescents, with an emphasis on social-emotional development, behavioral regulation and skill acquisition.</p>
-      <p class="hero-who"><strong>Jessie Hawkins, {CREDS}</strong> <span>Ocean Springs, Mississippi</span></p>
-      <a class="btn" href="#contact">Contact Jessie</a>
+      <h1 id="hero-title">ABA Therapy and Caregiver Training in Ocean Springs</h1>
+      <p class="hero-lead">Jessie provides one-on-one applied behavior analysis (ABA) for children and teens from Pre-K through age 19, plus caregiver training.</p>
+      {texting}
     </div>
+    <dl class="hero-facts">
+      <div><dt>Where</dt><dd>{LOCATED_AT}<br>{CITY}, {REGION}</dd></div>
+      <div><dt>When</dt><dd>Monday, Tuesday, and Friday afternoons by appointment</dd></div>
+      <div><dt>Private pay</dt><dd>${PRIVATE_PAY_FEE} per individual ABA session</dd></div>
+    </dl>
+    <figure class="hero-photo">
+      <img src="/images/jessie-hawkins.webp" width="459" height="459" alt="{JESSIE}, Board Certified Behavior Analyst" fetchpriority="high">
+      <figcaption><strong>{JESSIE}</strong><span>{CREDS}</span></figcaption>
+    </figure>
   </div>
 </section>
-
-{split("approach", "Clinical Approach", '''
-      <p>Hawkins ABA Therapy provides individualized intervention grounded in the science of applied behavior analysis.</p>
-      <p>Behavioral assessment, evidence-based intervention, individualized treatment goals and ongoing evaluation of progress guide the therapeutic process.</p>
-      <p>By examining the factors that influence behavior, Jessie develops individualized strategies to address behavioral concerns and promote meaningful skill development.</p>
-      <p>Intervention is tailored to each client’s strengths, developmental level, behavioral needs and individual circumstances.</p>
-      <p>Particular emphasis is placed on developing practical skills that support emotional and behavioral regulation, social functioning, independence and everyday life.</p>
-      <p>A positive therapeutic relationship, respect for individuality and collaboration with caregivers are integral to the therapeutic process.</p>
-''')}
-
-{split("about", "About Jessie", f'''
-      <p class="creds">Jessie Hawkins, {CREDS_FULL}</p>
-      <p>Jessie Hawkins is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst with a master’s degree in Curriculum and Instruction with an emphasis in Special Education from the University of Mississippi.</p>
-      <p>Her professional background includes extensive experience in special education, behavior intervention and social-emotional development. She currently serves as an elementary school behavior specialist and previously worked as a special education teacher.</p>
-      <p>Her experience includes functional behavior assessment, individualized intervention planning, direct behavioral intervention, skill acquisition, caregiver and educator collaboration, and data-based evaluation of progress.</p>
-      <p>Through Hawkins ABA Therapy, Jessie provides individualized behavioral services designed to address the specific needs of each client.</p>
-      <p>All therapy sessions are conducted directly by Jessie.</p>
-''')}
-
-{split("services", "Services", f'''
-      <div class="sub" id="individual-aba-therapy">
-        <h3>Individual ABA Therapy</h3>
-        <p>One-on-one behavioral therapy provided directly by Jessie Hawkins, BCBA, LBA.</p>
-        <p>Services are individualized and informed by behavioral assessment, identified areas of need and clinically appropriate treatment goals.</p>
-        <p class="areas-label">Areas of intervention may include:</p>
-        <ul class="areas">
-{area_items}
+""" + split("services", "Services", """
+      <section class="sub" aria-labelledby="individual-title">
+        <h3 id="individual-title">One-on-one ABA therapy</h3>
+        <p>Jessie works with children and teens on skills they can use at home, at school, and in the community. Goals are shaped with each family.</p>
+        <ul class="plain-list examples">
+          <li>Asking for help or a break.</li>
+          <li>Handling a change in routine.</li>
+          <li>Practicing a coping skill when something feels frustrating.</li>
         </ul>
-        <p>Treatment goals, intervention strategies and service recommendations are determined on a case-by-case basis.</p>
-      </div>
-      <div class="sub" id="caregiver-training">
-        <h3>Caregiver Training</h3>
-        <p>Individualized caregiver training is available to help families better understand behavior, address behavioral concerns and support skill development across everyday environments.</p>
-        <p>Caregiver collaboration promotes the application and maintenance of skills beyond individual therapy sessions.</p>
-      </div>
-      <div class="sub" id="who-can-receive-services">
-        <h3>Who Can Receive Services?</h3>
-        <p>Services are available for children and adolescents from preschool through age 19.</p>
-        <p>An autism diagnosis is not required for private-pay services.</p>
-        <p>The appropriateness of services, treatment goals and recommended frequency are determined individually based on each client’s needs.</p>
-      </div>
-''')}
-
-{split("fees", "Fees &amp; Insurance", f'''
-{fee_table()}
-{fee_notes()}
-<p class="key-line">Advance payment is required to secure confirmed private-pay appointments.</p>
-{GFE_SUMMARY}
-      <div class="sub" id="insurance">
-        <h3>Insurance</h3>
-        <p>Insurance-funded ABA services for individuals with an autism diagnosis are being arranged on a case-by-case basis.</p>
-        <p>Please contact Jessie directly regarding specific insurance plans, eligibility and coverage.</p>
-      </div>
-''')}
-
-{split("resources", "Client Resources", '''
-      <ul class="link-list">
-        <li><a href="/client-forms"><span class="link-title">Client Forms</span><span class="link-desc">Access paperwork needed to begin services.</span></a></li>
-        <li><a href="/payments"><span class="link-title">Make a Payment</span><span class="link-desc">Submit payment for confirmed appointments.</span></a></li>
-      </ul>
-''')}
-
-{split("contact", "Contact &amp; Scheduling", f'''
-      <p class="contact-org"><strong>{e(LEGAL_NAME)}</strong> Jessie Hawkins, {CREDS}</p>
+      </section>
+      <section class="sub" aria-labelledby="caregiver-title">
+        <h3 id="caregiver-title">Caregiver training</h3>
+        <p>Jessie helps caregivers understand behavior and practice strategies they can use during their family’s everyday routines.</p>
+      </section>
+      <section class="sub" aria-labelledby="first-visit-title">
+        <h3 id="first-visit-title">What happens at the first visit</h3>
+        <p>Jessie talks with caregivers about their child’s strengths, daily routines, and what they’d like help with. She spends one-on-one time getting to know the child and discusses which skills to work on first and what the next visit may look like.</p>
+      </section>
+""") + split("about", "Meet Jessie", f"""
+      <p class="creds">{JESSIE}, {CREDS}</p>
+      <p>Jessie is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst. She is an elementary school behavior specialist and previously worked as a special education teacher.</p>
+      <p>She led individual social-emotional learning sessions at the Mary C. O’Keefe Cultural Arts Center. She earned her M.Ed. in Curriculum and Instruction with an emphasis in Special Education from the University of Mississippi.</p>
+""") + split("insurance", "Fees &amp; Insurance", f"""
+      {private_pay_rate()}
+      <p>Families can ask about private-pay services with or without an autism diagnosis.</p>
+      <section class="sub" aria-labelledby="plan-title">
+        <h3 id="plan-title">Using insurance</h3>
+        <p>Jessie is still getting set up to bill insurance for ABA when there’s an autism diagnosis. Text Jessie about your specific plan. She’ll check coverage and any authorization requirements before scheduling an insurance-funded visit.</p>
+      </section>
+""") + split("contact", "Contact", f"""
+      <p>Start with a text to ask about openings, services, or your insurance plan. Save medical details and insurance information for secure intake.</p>
+      <p class="contact-action">{texting}</p>{email}
       <dl class="details">
-        <div><dt>Location</dt><dd>Located at {LOCATED_AT}<br>{STREET}<br>{CITY}, {REGION} {ZIP}<br>{ext(MAPS, "Directions in Google Maps")}</dd></div>
-        <div><dt>Availability</dt><dd>By appointment</dd></div>
-        <div><dt>Text</dt><dd>{text_link()}</dd></div>{email_row}
+        <div><dt>Visits</dt><dd>{LOCATED_AT}, {CITY}, Mississippi<br>Monday, Tuesday, and Friday afternoons by appointment.</dd></div>
       </dl>{nested_photos()}
-      <p>Contact Jessie directly for inquiries regarding services, availability, scheduling or insurance coverage.</p>
-      <p class="caution">Please do not send confidential clinical information via ordinary text or email.</p>
-''')}
-"""
+      <section class="sub" aria-labelledby="intake-title">
+        <h3 id="intake-title">After you connect</h3>
+        <ol class="plain-list intake-steps">
+          <li>After you talk, Jessie sends a secure portal invitation for registration, consent, service and financial agreements, emergency contacts, and any applicable insurance forms or releases. Use the portal for clinical details and uploads.</li>
+          <li>For private pay, Jessie sends a secure payment link after you agree on an appointment. Payment reserves the spot.</li>
+        </ol>
+      </section>
+""") + split("professional", "Professional inquiries", f"""
+      <section class="sub" aria-labelledby="school-title">
+        <h3 id="school-title">School-Based Behavior Consultation</h3>
+        <p>Schools can contact Jessie about behavior consultation and support for their teams.</p>
+      </section>
+      <section class="sub" aria-labelledby="youth-title">
+        <h3 id="youth-title">Juvenile justice and youth programs</h3>
+        <p>Jessie is developing work in this area and welcomes partnership inquiries from juvenile justice and youth-program teams.</p>
+      </section>
+      <p class="professional-contact"><a href="{SMS}">Text Jessie about a professional inquiry</a>.</p>
+""")
     return write_page(
-        "index",
-        "Hawkins ABA Therapy | ABA & Behavioral Therapy in Ocean Springs, MS",
-        ("Individualized ABA therapy and caregiver training for children and adolescents in "
-         "Ocean Springs, Mississippi. Direct services provided by Jessie Hawkins, BCBA, LBA, "
-         "with an emphasis on social-emotional development and behavioral regulation."),
-        body, current="Home")
+        "index", f"ABA Therapy in Ocean Springs, MS | {NAME}",
+        ("ABA therapy and caregiver training in Ocean Springs, MS, with Jessie Pinkerton Hawkins, "
+         "BCBA, LBA, for children and teens from Pre-K through age 19. Text Jessie to get started."),
+        body)
 
 
 def page_head(title, lede, extra=""):
@@ -523,8 +448,8 @@ def client_forms():
   </section>
   <section class="block" aria-labelledby="submitting-title">
     <h2 id="submitting-title">Submitting completed forms</h2>
-    <p>Completed documents containing confidential information must be submitted securely or provided in person.</p>{secure}
-    <p>Please do not send completed forms or other confidential clinical information via ordinary text or email.</p>
+    <p>After you speak with Jessie, she sends a secure portal invitation. Use the portal for completed forms and confidential information.</p>{secure}
+    <p>Save completed forms and confidential clinical information for the portal.</p>
   </section>
   </div>
 </div>"""
@@ -542,7 +467,7 @@ def payments():
     <p><a class="btn" href="{e(PAYMENT_URL)}" target="_blank" rel="noopener">Make a Payment<span class="sr-only"> (opens the payment page in a new tab)</span></a></p>
     <p class="muted">Payments are completed on {who} secure page. Card details are never entered on this website.</p>"""
     else:
-        pay = f"\n    <p>To arrange payment for a confirmed appointment, contact Jessie {contact_ways()}.</p>"
+        pay = f"\n    <p>After you agree on an appointment, Jessie sends a secure payment link. For scheduling questions, contact Jessie {contact_ways()}.</p>"
     body = page_head(
         "Payments",
         "Please confirm your appointment with Jessie before submitting payment. Advance "
@@ -551,8 +476,7 @@ def payments():
   <div class="wrap">
   <section class="block" aria-labelledby="fees-title">
     <h2 id="fees-title">Session Fees</h2>
-{fee_table()}
-{fee_notes()}
+{private_pay_rate()}
 {GFE_SUMMARY}
   </section>
   </div>
@@ -573,8 +497,7 @@ def privacy():
     <p>The Notice of Privacy Practices describes how client health information may be used and disclosed, and how to get access to it.</p>
     <p><a href="{e(NPP_URL)}">Notice of Privacy Practices (PDF)</a></p>
   </section>"""
-    others = "Google Maps, the payment provider and credential registries" if PAYMENT_URL \
-        else "Google Maps and credential registries"
+    others = "the payment provider and credential registries" if PAYMENT_URL else "credential registries"
     body = page_head(
         "Privacy Notices",
         "How this website handles information, and how to share information with the "
@@ -593,7 +516,7 @@ def privacy():
   <section class="block" aria-labelledby="messages-title">
     <h2 id="messages-title">Text messages and email</h2>
     <p>Ordinary text messages and email are not secure. Please do not send confidential clinical information via ordinary text or email.</p>
-    <p>Completed forms containing confidential information must be submitted securely or provided in person. See <a href="/client-forms">Client Forms</a>.</p>
+    <p>Use the secure portal Jessie sends for completed forms containing confidential information. See <a href="/client-forms">Client Forms</a>.</p>
   </section>{npp}
   <section class="block" aria-labelledby="privacy-questions-title">
     <h2 id="privacy-questions-title">Questions</h2>
@@ -663,10 +586,11 @@ def not_found():
 
 def sitemap(urls):
     rows = "\n".join(f"  <url><loc>{u}</loc><lastmod>{LASTMOD}</lastmod></url>" for u in urls)
-    (ROOT / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"{rows}\n</urlset>\n", encoding="utf-8", newline="\n")
+    with (ROOT / "sitemap.xml").open("w", encoding="utf-8", newline="\n") as index:
+        index.write(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{rows}\n</urlset>\n")
 
 
 if __name__ == "__main__":

@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
 """Make the site's processed images. Run from the site folder:
 
-    py -I _src/make_images.py
+    python3 _src/make_images.py
 
-1. Logos: the approved logo files have a flat pinkish-white background that
-   shows as a box on the ivory page. This removes that background (colour to
-   alpha), working from the untouched copies in _src/originals/.
-2. Share image: images/og-share.jpg (1200x630), used when the site is linked
-   in texts, email and social posts.
+Updates the social share image and Apple touch icon from the current branding.
 """
 from pathlib import Path
 
-import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 SRC = Path(__file__).resolve().parent
@@ -21,48 +16,10 @@ ORIG = SRC / "originals"
 FONTS = SRC / "fonts"
 
 
-def border_color(im):
-    """Median colour of the outermost pixel ring = the flat background."""
-    a = np.asarray(im.convert("RGB"))
-    ring = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
-    return np.median(ring, axis=0)
-
-
-def color_to_alpha(im, bg):
-    """Colour-to-alpha for dark artwork on a light background.
-
-    Each pixel is unblended from the background. Only pixels darker than the
-    background count as artwork: lighter specks are compression halo and would
-    show as a white fringe on darker backgrounds.
-    """
-    a = np.asarray(im.convert("RGB"), dtype=np.float64) / 255.0
-    b = np.asarray(bg, dtype=np.float64) / 255.0
-    alpha = np.zeros(a.shape[:2])
-    for i in range(3):
-        darker = (b[i] - a[..., i]) / max(b[i], 1e-6)
-        alpha = np.maximum(alpha, darker)
-    alpha = np.clip(alpha, 0.0, 1.0)
-    alpha[alpha < 0.08] = 0.0  # background compression noise
-    alpha[alpha > 0.96] = 1.0
-    fg = (a - (1.0 - alpha[..., None]) * b) / np.maximum(alpha, 1e-6)[..., None]
-    fg = np.clip(fg, 0.0, 1.0)
-    fg[alpha == 0] = 0.0
-    rgba = np.dstack([fg, alpha])
-    return Image.fromarray(np.round(rgba * 255).astype(np.uint8), "RGBA")
-
-
-def logos():
-    for name in ("logo-mauve.webp", "logo-rainwater.webp"):
-        im = Image.open(ORIG / name)
-        out = color_to_alpha(im, border_color(im))
-        out.save(IMG / name, "WEBP", quality=90, alpha_quality=100, method=6)
-        print(name, out.size, (IMG / name).stat().st_size, "bytes")
-
-
 def share_image():
     W, H, M = 1200, 630, 80
-    ivory, plum = (250, 246, 240), (70, 35, 51)
-    blue, muted, mauve = (29, 58, 73), (94, 83, 78), (152, 102, 114)
+    ivory, blue = (248, 245, 237), (25, 55, 70)
+    muted, rainwater = (78, 98, 105), (82, 120, 135)
     img = Image.new("RGB", (W, H), ivory)
     draw = ImageDraw.Draw(img)
 
@@ -75,23 +32,24 @@ def share_image():
         [0, 0, photo_size - 1, photo_size - 1], radius=28, fill=255)
     img.paste(photo, (photo_x, (H - photo_size) // 2), mask)
 
-    logo = Image.open(IMG / "logo-mauve.webp").convert("RGBA")
+    logo = Image.open(ORIG / "hawkins-wordmark.png").convert("RGBA")
+    logo = logo.crop(logo.getchannel("A").getbbox())
     lw = 380
     lh = round(logo.height * lw / logo.width)
     logo = logo.resize((lw, lh), Image.LANCZOS)
-    top = 84
+    top = 86
     img.paste(logo, (M, top), logo)
 
-    serif = ImageFont.truetype(str(FONTS / "newsreader-36-400.ttf"), 70)
+    serif = ImageFont.truetype(str(FONTS / "newsreader-36-400.ttf"), 66)
     semi = ImageFont.truetype(str(FONTS / "inter-600.ttf"), 27)
     reg = ImageFont.truetype(str(FONTS / "inter-500.ttf"), 25)
     y = top + lh + 46
-    for line in ("Individualized", "ABA Therapy"):
-        draw.text((M - 3, y), line, font=serif, fill=plum)
-        y += 80
+    for line in ("ABA Therapy and", "Caregiver Training"):
+        draw.text((M - 3, y), line, font=serif, fill=blue)
+        y += 72
     y += 22
-    draw.rectangle([M, y, M + 2, y + 66], fill=mauve)
-    who = "Jessie Hawkins, M.Ed., BCBA, LBA"
+    draw.rectangle([M, y, M + 2, y + 66], fill=rainwater)
+    who = "Jessie Pinkerton Hawkins"
     draw.text((M + 20, y + 2), who, font=semi, fill=blue)
     draw.text((M + 20, y + 40), "Ocean Springs, Mississippi", font=reg, fill=muted)
 
@@ -104,6 +62,23 @@ def share_image():
           round(right_edge), "photo starts at", photo_x)
 
 
+def touch_icon():
+    scale = 4
+    size = 180
+    icon = Image.new("RGB", (size * scale, size * scale), "#f8f5ed")
+    draw = ImageDraw.Draw(icon)
+
+    def box(x1, y1, x2, y2):
+        return tuple(point * scale for point in (x1, y1, x2, y2))
+
+    draw.rounded_rectangle(box(40, 31, 58, 149), radius=3 * scale, fill="#193746")
+    draw.rounded_rectangle(box(122, 31, 140, 149), radius=3 * scale, fill="#193746")
+    draw.line([(57 * scale, 104 * scale), (123 * scale, 76 * scale)], fill="#426b78", width=6 * scale)
+    for x, y in ((71, 98), (90, 90), (109, 82)):
+        draw.ellipse(box(x - 5, y - 5, x + 5, y + 5), fill="#426b78")
+    icon.resize((size, size), Image.LANCZOS).save(ROOT / "apple-touch-icon.png", optimize=True)
+
+
 if __name__ == "__main__":
-    logos()
     share_image()
+    touch_icon()
