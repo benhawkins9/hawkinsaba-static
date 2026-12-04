@@ -343,7 +343,7 @@ def home():
       <p>At the first visit, Jessie gets to know your child and talks with you about your goals.</p>
 """) + split("about", "Meet Jessie", f"""
       <p class="creds">{JESSIE}, {CREDS}</p>
-      <p>Jessie is a Board Certified Behavior Analyst, Mississippi Licensed Behavior Analyst, and elementary school behavior specialist.</p>
+      <p>Jessie is a Board Certified Behavior Analyst, Mississippi Licensed Behavior Analyst, and behavior specialist.</p>
 """) + split("insurance", "Fees &amp; Insurance", f"""
       <p><strong>${PRIVATE_PAY_FEE} per individual ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
       <p>Jessie is setting up insurance billing for ABA with an autism diagnosis. Text your plan name so she can check coverage and authorization before scheduling.</p>
