@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
-ASSET_VER = "20261204g"  # bump after editing assets/styles.css or assets/site.js
+ASSET_VER = "20261204h"  # bump after editing assets/styles.css or assets/site.js
 BRAND_VER = "20261204b"  # bump after updating the logo, icons or share image
 
 # ---- Public brand and practice base -----------------------------------------
@@ -73,6 +73,7 @@ NAV = [
         ("School-Based ABA Therapy", "/aba-therapy#school-aba"),
         ("Professional Inquiries", "/professional"),
         ("School-Based Behavior Consultation", "/professional#school-title"),
+        ("Behavior Consultation for Organizations", "/professional#organizations-title"),
         ("BCBA Fieldwork Supervision", "/supervision"),
         ("Youth Program Partnerships", "/professional#youth-title"),
     ]),
@@ -348,7 +349,6 @@ def home():
     <div>
       <h1 id="hero-title">Behavioral Services &amp; Supervision</h1>
       <p class="hero-lead">Jessie provides behavioral support and one-on-one applied behavior analysis (ABA) for children and teens from Pre&#8209;K through age 19. She also offers caregiver training and behavior consultation for schools and organizations.</p>
-      <p class="hero-lead">Connect with Jessie through SupervisionSpot for BCBA fieldwork supervision. She also welcomes partnership inquiries as she develops her work in juvenile justice and youth programs.</p>
       <div class="hero-actions">
         {texting}
         <a href="#services">See services</a>
@@ -358,6 +358,7 @@ def home():
         <p>{APPOINTMENT_LOCATIONS}</p>
         <p><strong>${PRIVATE_PAY_FEE}</strong> per individual private-pay ABA session.</p>
       </section>
+      <p class="hero-professional">Connect with Jessie through SupervisionSpot for BCBA fieldwork supervision. She also welcomes partnership inquiries as she develops her work in juvenile justice and youth programs.</p>
     </div>
     <figure class="hero-photo">
       <img src="/images/{PORTRAIT}" width="459" height="459" alt="{JESSIE}, Board Certified Behavior Analyst" fetchpriority="high">
@@ -379,6 +380,7 @@ def home():
           <h3>For schools, organizations &amp; trainees</h3>
           <ul class="service-links" role="list">
             <li><a href="/professional#school-title">School-Based Behavior Consultation</a></li>
+            <li><a href="/professional#organizations-title">Behavior Consultation for Organizations</a></li>
             <li><a href="/supervision">BCBA Fieldwork Supervision</a></li>
             <li><a href="/professional#youth-title">Juvenile Justice &amp; Youth Program Partnerships</a></li>
           </ul>
@@ -390,7 +392,7 @@ def home():
       <p>She earned a B.B.A. from the University of Houston, an M.Ed. in Curriculum and Instruction with an emphasis in special education from the University of Mississippi (Ole Miss), and a graduate certificate in applied behavior analysis from Mississippi State University.</p>
 """) + split("insurance", "Fees &amp; Insurance", f"""
       <p><strong>${PRIVATE_PAY_FEE} per individual private-pay ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
-      <p>For insurance questions about ABA related to an autism diagnosis, text Jessie with your plan name. She can review coverage and any prior authorization requirements.</p>
+      <p>For insurance questions about ABA related to an autism diagnosis, text Jessie with your plan name. Jessie checks coverage and any prior authorization requirements before scheduling an insurance-funded visit.</p>
       <p><a href="/payments">Payment instructions</a> · <a href="/client-rights#good-faith-estimate">Good Faith Estimates</a></p>
 """) + split("contact", "Contact", f"""
       <p>Text Jessie to ask about appointments, school services, or supervision. Save medical information and insurance documents for secure intake.</p>
@@ -415,6 +417,7 @@ def family_aba():
       <h2 id="individual-title">Individual ABA Therapy</h2>
       <p>Jessie provides one-on-one applied behavior analysis (ABA) for children and teens. She assesses each child’s strengths and support needs. When behavior gets in the way of learning or participation, she looks at what happens before and after it to understand what may be contributing.</p>
       <p>Jessie uses what she learns and the family’s priorities to develop an individualized treatment plan. Goals are measurable and may focus on communication, social skills, emotional regulation, or independence in daily routines. She tracks progress during sessions and uses the data to adjust the plan.</p>
+      <p>Depending on your child’s goals, sessions might include practicing how to ask for help or a break, adjust to a change in routine, or use a coping strategy when something feels overwhelming.</p>
       <p>{APPOINTMENT_LOCATIONS}</p>
     </section>
     <section class="block" id="caregiver-training" aria-labelledby="caregiver-title">
@@ -427,7 +430,7 @@ def family_aba():
     </section>
     <section class="block" aria-labelledby="first-visit-title">
       <h2 id="first-visit-title">Your First Visit</h2>
-      <p>Jessie meets with you and your child to learn about your priorities and discuss next steps.</p>
+      <p>Jessie meets with you and your child to learn what’s going well, hear your concerns, and get to know your child. You’ll discuss your priorities and what to expect if you decide to move forward.</p>
       <p>Individual private-pay ABA sessions are ${PRIVATE_PAY_FEE}. See <a href="/#insurance">fees and insurance</a> or <a href="/#therapy-visits">appointment locations</a>.</p>
     </section>
     {service_contact()}
@@ -450,6 +453,10 @@ def professional():
       <h2 id="school-title">School-Based Behavior Consultation</h2>
       <p>Jessie consults with school teams about behavior support, classroom routines, and strategies staff can use consistently.</p>
     </section>
+    <section class="block" aria-labelledby="organizations-title">
+      <h2 id="organizations-title">Behavior Consultation for Organizations</h2>
+      <p>Jessie works with organizations to identify behavior support needs and discuss strategies staff can use in their program routines.</p>
+    </section>
     <section class="block" aria-labelledby="fieldwork-title">
       <h2 id="fieldwork-title">BCBA Fieldwork Supervision</h2>
       <p>Trainees and university programs can inquire about supervision through {ext(SUPERVISIONSPOT, "SupervisionSpot")}. <a href="/supervision">See supervision and cohort inquiries.</a></p>
@@ -463,7 +470,7 @@ def professional():
 </div>"""
     return write_page(
         "professional", f"Behavior Consultation & Partnerships | {NAME}",
-        "School-based behavior consultation, BCBA fieldwork supervision and youth-program partnership inquiries.",
+        "Behavior consultation for schools and organizations, BCBA fieldwork supervision, and youth-program partnership inquiries.",
         body, current="Professional Inquiries")
 
 
@@ -534,9 +541,12 @@ def client_forms():
     else:
         docs = ""
     secure = f"\n    <p>{SECURE_SUBMIT}</p>" if SECURE_SUBMIT else ""
+    lede = "Text Jessie to get started and ask how to complete your intake paperwork securely."
+    if SECURE_SUBMIT:
+        lede = "Text Jessie to get started. After you talk, she’ll send instructions for completing your intake paperwork securely."
     body = page_head(
         "Client Forms",
-        "Text Jessie to get started. After you talk, she’ll invite you to a secure portal to complete and sign your intake paperwork.",
+        lede,
         f'\n    <p><a class="btn" href="{SMS}">{TEXT_JESSIE}</a></p>',
     ) + f"""
 <div class="page-body">
@@ -544,7 +554,7 @@ def client_forms():
   <section class="block" aria-labelledby="paperwork-title">
     <h2 id="paperwork-title">What you’ll complete</h2>
     <p>Intake includes registration, emergency contacts, consent to services, and service and financial agreements. Jessie will send any insurance forms or information releases that apply to you.</p>
-    <p>Use the portal for completed forms, medical and insurance details, and uploads.</p>{secure}{docs}
+    <p>Ask Jessie for secure instructions for sharing completed forms and medical or insurance details.</p>{secure}{docs}
   </section>
   </div>
 </div>"""
@@ -557,15 +567,17 @@ def client_forms():
 
 def payments():
     if PAYMENT_URL:
+        lede = "Once you agree on an appointment, follow Jessie’s secure payment instructions to reserve your private-pay visit."
         who = f"{e(PAYMENT_PROVIDER)}’s" if PAYMENT_PROVIDER else "the payment provider’s"
         pay = f"""
     <p><a class="btn" href="{e(PAYMENT_URL)}" target="_blank" rel="noopener">Make a Payment<span class="sr-only"> (opens the payment page in a new tab)</span></a></p>
     <p class="muted">Payments are completed on {who} secure page. Card details are never entered on this website.</p>"""
     else:
+        lede = "Text Jessie to confirm your appointment and get instructions for reserving your private-pay visit."
         pay = f'\n    <p><a class="btn" href="{SMS}">{TEXT_JESSIE}</a></p>'
     body = page_head(
         "Payments",
-        "Once you agree on an appointment, Jessie sends a secure payment link. Payment reserves your private-pay appointment.", pay) + f"""
+        lede, pay) + f"""
 <div class="page-body">
   <div class="wrap">
   <section class="block" aria-labelledby="fees-title">
@@ -610,7 +622,7 @@ def privacy():
   <section class="block" aria-labelledby="messages-title">
     <h2 id="messages-title">Text messages and email</h2>
     <p>Ordinary text messages and email are not secure. Please do not send confidential clinical information via ordinary text or email.</p>
-    <p>Use the secure portal Jessie sends for completed forms containing confidential information. See <a href="/client-forms">Client Forms</a>.</p>
+    <p>Ask Jessie for secure instructions for sharing completed forms and confidential information. See <a href="/client-forms">Client Forms</a>.</p>
   </section>{npp}
   <section class="block" aria-labelledby="privacy-questions-title">
     <h2 id="privacy-questions-title">Questions</h2>
@@ -636,7 +648,7 @@ def client_rights():
     <h2 id="gfe-title">Right to receive a Good Faith Estimate</h2>
     <p>Under federal law, health care providers need to give patients who don’t have certain types of health care coverage, or who are not using it, an estimate of their bill for health care items and services before those items or services are provided.</p>
     <ul class="plain-list">
-      <li>Clients who are uninsured or self-pay have the right to receive a Good Faith Estimate for the total expected cost of services, upon request or when scheduling services.</li>
+      <li>Eligible uninsured or self-pay clients can receive a written estimate of expected charges on request or when scheduling at least 3 business days in advance.</li>
       <li>When you schedule 3 to 9 business days in advance, you’ll receive a written estimate within 1 business day after scheduling. When you schedule at least 10 business days in advance, you’ll receive it within 3 business days after scheduling. If you request an estimate before scheduling, you’ll receive it within 3 business days of your request.</li>
       <li>If a bill is at least $400 more than the Good Faith Estimate, the bill can be disputed.</li>
       <li>Clients should keep a copy of the Good Faith Estimate to compare with any bills.</li>

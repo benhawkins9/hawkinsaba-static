@@ -175,6 +175,7 @@ strong { font-weight: 600; }
   text-wrap: wrap;
 }
 .visit-details p { margin: 0.15rem 0 0; }
+.hero-professional { max-width: 35rem; margin: 1rem 0 0; }
 .hero-photo {
   display: grid;
   grid-template-columns: 5.25rem minmax(0, 1fr);
