@@ -22,13 +22,14 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
 ASSET_VER = "20261204f"  # bump after editing assets/styles.css or assets/site.js
-BRAND_VER = "20261204"  # bump after updating the logo, icons or share image
+BRAND_VER = "20261204b"  # bump after updating the logo, icons or share image
 
 # ---- Public brand, legal name and practice base -----------------------------
 NAME = "Hawkins Behavioral Services"
 LEGAL_NAME = "Hawkins ABA Therapy, LLC"
 CREDS = "M.Ed., BCBA, LBA"
 JESSIE = "Jessie Pinkerton Hawkins"
+PORTRAIT = "jessie-hawkins-rainwater.webp"
 PRIVATE_PAY_FEE = 125
 TEXT_JESSIE = "Text Jessie at (228) 218-2629"
 CITY, REGION = "Ocean Springs", "MS"
@@ -126,7 +127,9 @@ def footer():
       Based in {CITY}, {REGION}<br>
       <a href="{SMS}" aria-label="Text {PHONE}">{PHONE}</a>{email}
     </div>
-    <nav class="footer-links" aria-label="Notices">
+    <nav class="footer-links" aria-label="Client resources and notices">
+      <a href="/client-forms">Client Forms</a>
+      <a href="/payments">Payments</a>
       <a id="professional" href="/professional">Professional inquiries</a>
       <a href="/supervision">BCBA Fieldwork Supervision</a>
       <a href="/privacy">Privacy notices</a>
@@ -150,7 +153,7 @@ def organization():
         "url": f"{SITE}/",
         "logo": {"@type": "ImageObject", "url": f"{SITE}/images/hawkins-wordmark.svg",
                  "width": 637, "height": 226},
-        "image": [f"{SITE}/images/og-share.jpg", f"{SITE}/images/jessie-hawkins.webp"],
+        "image": [f"{SITE}/images/og-share.jpg", f"{SITE}/images/{PORTRAIT}"],
         "description": ("Individualized ABA therapy and caregiver training for children and "
                         "adolescents in Ocean Springs, Mississippi, provided directly by "
                         "Jessie Hawkins, BCBA, LBA. Professional inquiries include school-based "
@@ -180,7 +183,7 @@ def person():
         "description": ("Board Certified Behavior Analyst and Mississippi Licensed Behavior "
                         "Analyst providing individualized ABA therapy and caregiver training "
                         "in Ocean Springs, Mississippi."),
-        "image": f"{SITE}/images/jessie-hawkins.webp",
+        "image": f"{SITE}/images/{PORTRAIT}",
         "url": f"{SITE}/#about",
         "worksFor": {"@id": f"{SITE}/#organization"},
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Mississippi"},
@@ -319,7 +322,7 @@ def home():
       </section>
     </div>
     <figure class="hero-photo">
-      <img src="/images/jessie-hawkins.webp" width="459" height="459" alt="{JESSIE}, Board Certified Behavior Analyst" fetchpriority="high">
+      <img src="/images/{PORTRAIT}" width="459" height="459" alt="{JESSIE}, Board Certified Behavior Analyst" fetchpriority="high">
       <figcaption><strong>{JESSIE}</strong><span>{CREDS}</span></figcaption>
     </figure>
   </div>
@@ -350,9 +353,11 @@ def home():
 """) + split("insurance", "Fees &amp; Insurance", f"""
       <p><strong>${PRIVATE_PAY_FEE} per individual private-pay ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
       <p>For insurance questions about ABA related to an autism diagnosis, text Jessie with your plan name. She can review coverage and any prior authorization requirements.</p>
+      <p><a href="/payments">Payment instructions</a> · <a href="/client-rights#good-faith-estimate">Good Faith Estimates</a></p>
 """) + split("contact", "Contact", f"""
       <p>Text Jessie to ask about appointments, school services, or supervision. Save medical information and insurance documents for secure intake.</p>
       <p>{texting}</p>{email}
+      <p><a href="/client-forms">How to complete client forms</a></p>
 """)
     return write_page(
         "index", f"ABA Therapy in Ocean Springs, MS | {NAME}",
@@ -434,6 +439,7 @@ def supervision():
     <section class="block" aria-labelledby="trainees-title">
       <h2 id="trainees-title">For BCBA trainees</h2>
       <p>Ask about availability, remote supervision, and whether your fieldwork setting is a fit. Include your program and when you hope to start.</p>
+      <p>{ext(f"{BACB}fieldwork/", "BACB monthly and final fieldwork forms")}</p>
     </section>
     <section class="block" aria-labelledby="universities-title">
       <h2 id="universities-title">For colleges and universities</h2>
@@ -465,24 +471,25 @@ def client_forms():
         items = "\n".join(
             f'      <li><a href="{e(href)}">{e(title)}</a> <span class="muted">(PDF)</span>'
             f"<p>{e(desc)}</p></li>" for title, href, desc in FORMS)
-        docs = f"""<p>Blank forms may be downloaded below.</p>
+        docs = f"""
+    <p>Blank forms may be downloaded below.</p>
     <ul class="doc-list">
 {items}
     </ul>"""
     else:
-        docs = f"<p>To request client paperwork, contact Jessie {contact_ways()}.</p>"
+        docs = ""
     secure = f"\n    <p>{SECURE_SUBMIT}</p>" if SECURE_SUBMIT else ""
-    body = page_head("Client Forms", f"Paperwork needed to begin services with {e(NAME)}.") + f"""
+    body = page_head(
+        "Client Forms",
+        "Text Jessie to get started. After you talk, she’ll invite you to a secure portal to complete and sign your intake paperwork.",
+        f'\n    <p><a class="btn" href="{SMS}">{TEXT_JESSIE}</a></p>',
+    ) + f"""
 <div class="page-body">
   <div class="wrap">
   <section class="block" aria-labelledby="paperwork-title">
-    <h2 id="paperwork-title">Paperwork</h2>
-    {docs}
-  </section>
-  <section class="block" aria-labelledby="submitting-title">
-    <h2 id="submitting-title">Submitting completed forms</h2>
-    <p>After you speak with Jessie, she sends a secure portal invitation. Use the portal for completed forms and confidential information.</p>{secure}
-    <p>Save completed forms and confidential clinical information for the portal.</p>
+    <h2 id="paperwork-title">What you’ll complete</h2>
+    <p>Intake includes registration, emergency contacts, consent to services, and service and financial agreements. Jessie will send any insurance forms or information releases that apply to you.</p>
+    <p>Use the portal for completed forms, medical and insurance details, and uploads.</p>{secure}{docs}
   </section>
   </div>
 </div>"""
@@ -500,11 +507,10 @@ def payments():
     <p><a class="btn" href="{e(PAYMENT_URL)}" target="_blank" rel="noopener">Make a Payment<span class="sr-only"> (opens the payment page in a new tab)</span></a></p>
     <p class="muted">Payments are completed on {who} secure page. Card details are never entered on this website.</p>"""
     else:
-        pay = f"\n    <p>After you agree on an appointment, Jessie sends a secure payment link. For scheduling questions, contact Jessie {contact_ways()}.</p>"
+        pay = f'\n    <p><a class="btn" href="{SMS}">{TEXT_JESSIE}</a></p>'
     body = page_head(
         "Payments",
-        "Please confirm your appointment with Jessie before submitting payment. Advance "
-        "payment is required to secure private-pay appointments.", pay) + f"""
+        "Once you agree on an appointment, Jessie sends a secure payment link. Payment reserves your private-pay appointment.", pay) + f"""
 <div class="page-body">
   <div class="wrap">
   <section class="block" aria-labelledby="fees-title">
@@ -576,7 +582,7 @@ def client_rights():
     <p>Under federal law, health care providers need to give patients who don’t have certain types of health care coverage, or who are not using it, an estimate of their bill for health care items and services before those items or services are provided.</p>
     <ul class="plain-list">
       <li>Clients who are uninsured or self-pay have the right to receive a Good Faith Estimate for the total expected cost of services, upon request or when scheduling services.</li>
-      <li>When services are scheduled at least 3 business days in advance, a written Good Faith Estimate is provided within 1 business day after scheduling. When services are scheduled at least 10 business days in advance, it is provided within 3 business days after scheduling. A Good Faith Estimate can also be requested before scheduling, and is then provided in writing within 3 business days of the request.</li>
+      <li>When you schedule 3 to 9 business days in advance, you’ll receive a written estimate within 1 business day after scheduling. When you schedule at least 10 business days in advance, you’ll receive it within 3 business days after scheduling. If you request an estimate before scheduling, you’ll receive it within 3 business days of your request.</li>
       <li>If a bill is at least $400 more than the Good Faith Estimate, the bill can be disputed.</li>
       <li>Clients should keep a copy of the Good Faith Estimate to compare with any bills.</li>
     </ul>

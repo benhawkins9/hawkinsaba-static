@@ -9,6 +9,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from build import PORTRAIT
+
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
 IMG = ROOT / "images"
@@ -25,7 +27,7 @@ def share_image():
 
     photo_size = 400
     photo_x = W - M - photo_size
-    photo = Image.open(IMG / "jessie-hawkins.webp").convert("RGB")
+    photo = Image.open(IMG / PORTRAIT).convert("RGB")
     photo = photo.resize((photo_size, photo_size), Image.LANCZOS)
     mask = Image.new("L", (photo_size, photo_size), 0)
     ImageDraw.Draw(mask).rounded_rectangle(
