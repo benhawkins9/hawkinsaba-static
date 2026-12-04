@@ -17,6 +17,7 @@ arrangements.
 import json
 from html import escape
 from pathlib import Path
+from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
@@ -61,7 +62,7 @@ LICENSE_NO = "261047"
 LICENSE_VERIFY = "https://www.msautismboard.ms.gov/secure/licenseverificationdetails.asp?ID=531"
 MSAB = "https://www.msautismboard.ms.gov/"
 CMS_GFE = "https://www.cms.gov/nosurprises/consumers"
-VENMO_URL = "https://venmo.com/u/hawkinsbehavioralservices"
+VENMO_RECIPIENT = "hawkinsbehavioralservices"
 
 # ---- Items still being finalized (Jessie's notes, section 10) ---------------
 # Nothing shows for these until they are filled in, so the site never links to
@@ -331,13 +332,24 @@ def write_page(slug, title, desc, body, current=None, index=True):
 def private_pay_rates():
     entries = []
     for key, label, duration, price in PRIVATE_PAY_OPTIONS:
+        venmo_query = urlencode({
+            "txn": "pay",
+            "recipients": VENMO_RECIPIENT,
+            "amount": f"{price:.2f}",
+            "audience": "private",
+            "note": "Payment",
+        })
+        venmo_url = f"https://account.venmo.com/payment-link?{venmo_query}"
+        venmo_button = (f'<a class="btn" href="{e(venmo_url)}">Pay ${price} with Venmo'
+                        f'<span class="sr-only"> for {e(label)}</span></a>')
         checkout = CARD_PAYMENT_URLS.get(key)
-        button = ""
+        card_button = ""
         if checkout:
-            button = (f' <a href="{e(checkout)}" target="_blank" rel="noopener noreferrer">'
-                      f'Pay ${price} by card<span class="sr-only"> for {e(label)} (opens in a new tab)</span></a>')
-        entries.append(f"<li><strong>{e(label)} · ${price}</strong><br>{e(duration)}{button}</li>")
-    return '<ul class="plain-list">' + "\n".join(entries) + '</ul>'
+            card_button = (f' <a href="{e(checkout)}" target="_blank" rel="noopener noreferrer">'
+                           f'Pay ${price} by card<span class="sr-only"> for {e(label)} (opens in a new tab)</span></a>')
+        entries.append(f"<li><strong>{e(label)}</strong><p>{e(duration)}</p>"
+                       f'<p class="hero-actions">{venmo_button}{card_button}</p></li>')
+    return '<ul class="doc-list">' + "\n".join(entries) + '</ul>'
 
 
 GFE_SUMMARY = """<p class="fine"><strong>Good Faith Estimate:</strong> clients who are uninsured or not using insurance have the right to receive a Good Faith Estimate of expected charges. <a href="/client-rights#good-faith-estimate">Read the notice</a></p>"""
@@ -584,20 +596,15 @@ def payments():
     lede = "Confirm your appointment and amount with Jessie before paying. Advance payment reserves your private-pay visit."
     terms = "\n      ".join(f"<li><strong>{e(label)}.</strong> {e(detail)}</li>"
                             for label, detail in PRIVATE_PAY_TERMS)
-    payment_link = f"""
-    <p><a class="btn" href="{VENMO_URL}" target="_blank" rel="noopener noreferrer">Pay with Venmo<span class="sr-only"> (opens in a new tab)</span></a></p>
-    <p class="fine">In Venmo, enter the amount Jessie confirmed and set the payment to Private. Use your invoice number or “Payment” in the note. Save medical and insurance details for secure intake.</p>"""
-    pay = payment_link + f'\n    <p><a href="{SMS}">Text Jessie with payment questions</a></p>'
-    if CARD_PAYMENT_URLS:
-        pay += '\n    <p><a href="#fees">See card checkout options</a></p>'
     body = page_head(
-        "Payments",
-        lede, '\n    <p><a href="#payment-terms">Review cancellation and refund terms</a></p>' + pay) + f"""
+        "Payments", lede, '<p><a href="#payment-terms">Review cancellation and refund terms</a></p>') + f"""
 <div class="page-body">
   <div class="wrap">
   <section class="block" id="fees" aria-labelledby="fees-title">
-    <h2 id="fees-title">Session Fees</h2>
+    <h2 id="fees-title">Pay for your session</h2>
 {private_pay_rates()}
+    <p class="fine">In Venmo, check the amount and keep the payment Private. Use your invoice number or “Payment” in the note. Save medical and insurance details for secure intake.</p>
+    <p><a href="{SMS}">Text Jessie with payment questions</a></p>
 {GFE_SUMMARY}
   </section>
   <section class="block" id="payment-terms" aria-labelledby="payment-terms-title">

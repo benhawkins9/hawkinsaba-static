@@ -32,9 +32,9 @@ and arrival instructions when a family schedules.
 ## Switches for items still being finalized (top of build.py)
 Nothing shows for these until they're set, so the site never links to something
 unfinished.
-- `VENMO_URL` points to the business profile shown on /payments. Jessie confirms the
-  appointment and amount before payment. `CARD_PAYMENT_URLS` maps an option in
-  `PRIVATE_PAY_OPTIONS` to its hosted card checkout when available.
+- The Venmo buttons on /payments use `VENMO_RECIPIENT` and the amounts in
+  `PRIVATE_PAY_OPTIONS`. Jessie confirms the appointment and amount before payment.
+  `CARD_PAYMENT_URLS` maps a session option to its hosted card checkout when available.
 - `FORMS` lists the finalized documents on /client-forms. Put the PDFs in `/forms/`.
 - `SECURE_SUBMIT` is one sentence on how to submit completed paperwork securely.
 - `NPP_URL` adds the Notice of Privacy Practices to /privacy.
