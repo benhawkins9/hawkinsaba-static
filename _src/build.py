@@ -22,7 +22,7 @@ from urllib.parse import urlencode
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
-ASSET_VER = "20261204k"  # bump after editing assets/styles.css or assets/site.js
+ASSET_VER = "20261204l"  # bump after editing assets/styles.css or assets/site.js
 BRAND_VER = "20261204c"  # bump after updating the logo, icons or share image
 
 # ---- Public brand and practice base -----------------------------------------
