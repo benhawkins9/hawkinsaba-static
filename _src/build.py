@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
-ASSET_VER = "20261204d"  # bump after editing assets/styles.css or assets/site.js
+ASSET_VER = "20261204e"  # bump after editing assets/styles.css or assets/site.js
 
 # ---- Public brand, legal name and appointment location ----------------------
 NAME = "Hawkins Behavioral Services"
@@ -306,20 +306,21 @@ def home():
     body = f"""
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
-    <div class="hero-text">
+    <div>
       <p class="hero-location">Based in {CITY}, {REGION}</p>
-      <h1 id="hero-title">ABA Therapy, Behavior Consultation &amp; BCBA Supervision</h1>
-      <p class="hero-lead">One-on-one ABA and caregiver training for families with children and teens, Pre-K through age 19.</p>
+      <h1 id="hero-title">ABA Therapy &amp; Consultation</h1>
+      <p class="hero-lead">One-on-one applied behavior analysis (ABA) for children and teens, Pre&#8209;K through age 19, plus caregiver training, school consultation, and BCBA fieldwork supervision.</p>
       <div class="hero-actions">
         {texting}
-        <a href="#services">View services</a>
+        <a href="#services">See services</a>
       </div>
+      <section class="visit-details" id="therapy-visits" aria-labelledby="therapy-visits-title">
+        <h2 id="therapy-visits-title">Therapy appointments at {LOCATED_AT}</h2>
+        <p>{STREET}, {CITY}, {REGION} {ZIP}</p>
+        <p>Monday, Tuesday, and Friday afternoons by appointment.</p>
+        <p><strong>${PRIVATE_PAY_FEE}</strong> per individual private-pay ABA session.</p>
+      </section>
     </div>
-    <dl class="hero-facts" id="therapy-visits">
-      <div><dt>Therapy visits</dt><dd>{LOCATED_AT}<br>{STREET}<br>{CITY}, {REGION} {ZIP}</dd></div>
-      <div><dt>At Nested</dt><dd>Mon, Tue &amp; Fri afternoons<br>By appointment</dd></div>
-      <div><dt>Private pay</dt><dd>${PRIVATE_PAY_FEE} per individual ABA session</dd></div>
-    </dl>
     <figure class="hero-photo">
       <img src="/images/jessie-hawkins.webp" width="459" height="459" alt="{JESSIE}, Board Certified Behavior Analyst" fetchpriority="high">
       <figcaption><strong>{JESSIE}</strong><span>{CREDS}</span></figcaption>
@@ -337,7 +338,7 @@ def home():
           </ul>
         </div>
         <div>
-          <h3>For professionals</h3>
+          <h3>For schools, organizations &amp; trainees</h3>
           <ul class="service-links" role="list">
             <li><a href="/professional#school-title">School-Based Behavior Consultation</a></li>
             <li><a href="/supervision">BCBA Fieldwork Supervision</a></li>
@@ -347,13 +348,13 @@ def home():
       </div>
 """) + split("about", "Meet Jessie", f"""
       <p class="creds">{JESSIE}, {CREDS}</p>
-      <p>Jessie is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst. She provides one-on-one ABA for children and teens, coaches caregivers, and consults with school teams. In therapy, she works on goals like communicating needs, navigating transitions, and developing coping skills.</p>
-      <p>Jessie also welcomes BCBA fieldwork supervision inquiries through SupervisionSpot.</p>
+      <p>Jessie is a Board Certified Behavior Analyst and Mississippi Licensed Behavior Analyst. She works with children and teens on everyday skills like asking for help, handling changes in routine, and practicing coping strategies. She coaches caregivers and consults with school teams on how to support those skills across settings.</p>
+      <p>Jessie earned her B.B.A. at the University of Houston, her M.Ed. in Curriculum and Instruction at the University of Mississippi (Ole Miss), and her graduate certificate in applied behavior analysis at Mississippi State University.</p>
 """) + split("insurance", "Fees &amp; Insurance", f"""
-      <p><strong>${PRIVATE_PAY_FEE} per individual ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
+      <p><strong>${PRIVATE_PAY_FEE} per individual private-pay ABA session.</strong> Ask about private pay with or without an autism diagnosis.</p>
       <p>For insurance questions about ABA related to an autism diagnosis, text Jessie with your plan name. She can review coverage and any prior authorization requirements.</p>
 """) + split("contact", "Contact", f"""
-      <p>Text to book a visit or ask about visit locations. Save medical and insurance details for secure intake.</p>
+      <p>Text Jessie to ask about appointments, school services, or supervision. Save medical information and insurance documents for secure intake.</p>
       <p>{texting}</p>{email}
 """)
     return write_page(
