@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://hawkinsaba.com"
+SITE = "https://hawkinsbehavioral.com"
 LASTMOD = "2026-12-04"
 ASSET_VER = "20261204m"  # bump after editing assets/styles.css or assets/site.js
 BRAND_VER = "20261204c"  # bump after updating the logo, icons or share image

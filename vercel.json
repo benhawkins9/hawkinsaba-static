@@ -2,6 +2,12 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.hawkinsbehavioral.com" }],
+      "destination": "https://hawkinsbehavioral.com/:path*",
+      "permanent": true
+    },
     { "source": "/about", "destination": "/#about", "permanent": true },
     { "source": "/contact", "destination": "/#contact", "permanent": true },
     { "source": "/insurance", "destination": "/#insurance", "permanent": true },
