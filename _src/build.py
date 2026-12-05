@@ -22,7 +22,7 @@ from urllib.parse import urlencode
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://hawkinsaba.com"
 LASTMOD = "2026-12-04"
-ASSET_VER = "20261204j"  # bump after editing assets/styles.css or assets/site.js
+ASSET_VER = "20261204k"  # bump after editing assets/styles.css or assets/site.js
 BRAND_VER = "20261204c"  # bump after updating the logo, icons or share image
 
 # ---- Public brand and practice base -----------------------------------------
@@ -316,17 +316,25 @@ def write_page(slug, title, desc, body, current=None, index=True):
 
 
 # ---- Reusable content blocks ---------------------------------------------------
+def venmo_payment_url(price):
+    query = urlencode({
+        "txn": "pay",
+        "recipients": VENMO_RECIPIENT,
+        "amount": f"{price:.2f}",
+        "audience": "private",
+        "note": "Payment",
+    })
+    return f"https://account.venmo.com/payment-link?{query}"
+
+
+def venmo_qr_image(key):
+    return f"images/venmo-pay-{key}.png"
+
+
 def private_pay_rates():
     entries = []
     for key, label, duration, price in PRIVATE_PAY_OPTIONS:
-        venmo_query = urlencode({
-            "txn": "pay",
-            "recipients": VENMO_RECIPIENT,
-            "amount": f"{price:.2f}",
-            "audience": "private",
-            "note": "Payment",
-        })
-        venmo_url = f"https://account.venmo.com/payment-link?{venmo_query}"
+        venmo_url = venmo_payment_url(price)
         venmo_button = (f'<a class="btn" href="{e(venmo_url)}">Pay ${price} with Venmo'
                         f'<span class="sr-only"> for {e(label)}</span></a>')
         checkout = CARD_PAYMENT_URLS.get(key)
@@ -334,8 +342,16 @@ def private_pay_rates():
         if checkout:
             card_button = (f' <a href="{e(checkout)}" target="_blank" rel="noopener noreferrer">'
                            f'Pay ${price} by card<span class="sr-only"> for {e(label)} (opens in a new tab)</span></a>')
-        entries.append(f"<li><strong>{e(label)}</strong><p>{e(duration)}</p>"
-                       f'<p class="hero-actions">{venmo_button}{card_button}</p></li>')
+        qr_src = e(f"/{venmo_qr_image(key)}?v={VENMO_RECIPIENT}-{price}")
+        entries.append(f"""      <li>
+        <strong>{e(label)}</strong><p>{e(duration)}</p>
+        <p class="hero-actions">{venmo_button}{card_button}</p>
+        <details class="payment-qr">
+          <summary>Scan to pay ${price}</summary>
+          <img src="{qr_src}" width="228" height="228" loading="lazy" alt="Venmo QR code for {e(label)}, ${price}">
+          <p>Scan with your phone’s camera.</p>
+        </details>
+      </li>""")
     return '<ul class="doc-list">' + "\n".join(entries) + '</ul>'
 
 
@@ -549,6 +565,7 @@ def payments():
   <div class="wrap">
   <section class="block" id="fees" aria-labelledby="fees-title">
     <h2 id="fees-title">Pay for your session</h2>
+    <p>In Venmo, confirm the recipient is <strong>{e(NAME)} (@{e(VENMO_RECIPIENT)})</strong>.</p>
 {private_pay_rates()}
     <p class="fine">Keep the payment private in Venmo. Use your invoice number or “Payment” as the note. Save medical and insurance details for secure intake.</p>
     <p><a href="{SMS}">Text Jessie with payment questions</a></p>

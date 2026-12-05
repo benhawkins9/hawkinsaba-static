@@ -215,6 +215,9 @@ strong { font-weight: 600; }
 .doc-list li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
 .doc-list a { font-weight: 600; }
 .doc-list p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+.payment-qr { margin-top: 0.25rem; }
+.payment-qr summary { width: fit-content; min-height: 44px; padding-block: 0.55rem; cursor: pointer; color: var(--blue); }
+.payment-qr img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
 .cred-list { display: grid; gap: 1.1rem; }
 .cred-list dt { color: var(--blue-dark); font-weight: 600; }
 .cred-list dd { margin: 0.1rem 0 0; }

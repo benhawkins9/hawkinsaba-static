@@ -31,8 +31,10 @@ from Fees & Insurance. Jessie confirms the location and arrival instructions whe
 ## Switches for items still being finalized (top of build.py)
 Nothing shows for these until they're set, so the site never links to something
 unfinished.
-- The Venmo buttons on /payments use `VENMO_RECIPIENT` and the amounts in
+- The Venmo buttons and QR codes on /payments use `VENMO_RECIPIENT` and the amounts in
   `PRIVATE_PAY_OPTIONS`. Jessie confirms the appointment and amount before payment.
+  If either changes, install `qrcode[pil]` in your development environment and run
+  `python3 _src/make_payment_qr.py` before rebuilding. Commit the updated PNGs.
   `CARD_PAYMENT_URLS` maps a session option to its hosted card checkout when available.
 - `FORMS` lists the finalized documents on /client-forms. Put the PDFs in `/forms/`.
 - `SECURE_SUBMIT` is one sentence on how to submit completed paperwork securely.
