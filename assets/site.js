@@ -17,6 +17,28 @@
   });
 })();
 
+// Desktop nav: open submenus on hover (click and keyboard still work).
+(function () {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.nav .nav-group').forEach(function (group) {
+    let closeTimer;
+    group.addEventListener('mouseenter', function () {
+      clearTimeout(closeTimer);
+      document.querySelectorAll('.nav .nav-group[open]').forEach(function (other) {
+        if (other !== group) other.open = false;
+      });
+      group.open = true;
+    });
+    // A mouse click on a hover-opened heading should not snap it shut.
+    group.querySelector('summary').addEventListener('click', function (event) {
+      if (event.detail > 0 && group.open) event.preventDefault();
+    });
+    group.addEventListener('mouseleave', function () {
+      closeTimer = setTimeout(function () { group.open = false; }, 200);
+    });
+  });
+})();
+
 // Keep inquiry details on the device until the visitor sends the prepared text.
 document.querySelectorAll('form[data-text-contact]').forEach(function (form) {
   form.addEventListener('submit', function (event) {

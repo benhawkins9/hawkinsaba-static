@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261204c">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader-36-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=20261204k">
-<script src="/assets/site.js?v=20261204k" defer></script>
+<link rel="stylesheet" href="/assets/styles.css?v=20261204m">
+<script src="/assets/site.js?v=20261204m" defer></script>
 <link rel="canonical" href="https://hawkinsaba.com/aba-therapy">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hawkins Behavioral Services">
@@ -234,7 +234,24 @@
   </div>
 </section>
 <div class="page-body">
-  <div class="wrap">
+  <div class="wrap service-layout">
+    <aside class="service-aside" id="service-contact" aria-labelledby="service-contact-title">
+      <h2 id="service-contact-title">Contact Jessie</h2>
+      <form class="contact-form" method="dialog" data-text-contact="sms:+12282182629" aria-describedby="contact-form-note" hidden>
+        <p>Enter your details to prepare a text you can review and send.</p>
+        <div class="contact-fields">
+          <label>Name <input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+          <label>Email <input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+          <label>Phone <input name="phone" type="tel" autocomplete="tel" maxlength="32" required></label>
+        </div>
+        <p class="fine" id="contact-form-note">Save medical and insurance information for secure intake.</p>
+        <button class="btn" type="submit">Continue by text</button>
+        <p class="fine contact-fallback" aria-live="polite" hidden>If your text app opens without the message, you can copy it below.</p>
+        <label class="contact-draft" hidden>Message to copy <textarea readonly rows="4"></textarea></label>
+      </form>
+      <p class="fine"><a href="sms:+12282182629">Text Jessie at (228) 218-2629</a></p>
+    </aside>
+    <div class="service-main">
     <section class="block" id="individual-aba" aria-labelledby="individual-title">
       <h2 id="individual-title">Individual ABA Therapy</h2>
       <p>Jessie assesses each child’s strengths and looks at what happens before and after behaviors that get in the way of learning or daily life. She sets measurable goals with the family and uses session data to adjust the treatment plan.</p>
@@ -253,22 +270,7 @@
       <p>Jessie confirms the <a href="/#therapy-visits">location</a> and arrival instructions when you schedule. At the first visit, she meets you and your child, asks about your priorities, and discusses next steps.</p>
       <p><a href="/#insurance">See fees and insurance</a></p>
     </section>
-    <section class="block" id="service-contact" aria-labelledby="service-contact-title">
-      <h2 id="service-contact-title">Contact Jessie</h2>
-      <form class="contact-form" method="dialog" data-text-contact="sms:+12282182629" aria-describedby="contact-form-note" hidden>
-        <p>Enter your details to prepare a text you can review and send.</p>
-        <div class="contact-fields">
-          <label>Name <input name="name" type="text" autocomplete="name" maxlength="100" required></label>
-          <label>Email <input name="email" type="email" autocomplete="email" maxlength="160" required></label>
-          <label>Phone <input name="phone" type="tel" autocomplete="tel" maxlength="32" required></label>
-        </div>
-        <p class="fine" id="contact-form-note">Save medical and insurance information for secure intake.</p>
-        <button class="btn" type="submit">Continue by text</button>
-        <p class="fine contact-fallback" aria-live="polite" hidden>If your text app opens without the message, you can copy it below.</p>
-        <label class="contact-draft" hidden>Message to copy <textarea readonly rows="4"></textarea></label>
-      </form>
-      <p class="fine"><a href="sms:+12282182629">Text Jessie at (228) 218-2629</a></p>
-    </section>
+    </div>
   </div>
 </div>
 </main>
